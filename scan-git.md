@@ -1,9 +1,5 @@
 # Command Guide: scan-git
 
-Clone and scan Git repositories directly from source control.
-
-## Description
-
 The `scan-git` command clones a Git repository and scans it in FossID Workbench. This command supports scanning specific branches, tags, or commits, making it ideal for CI/CD integration and automated compliance workflows.
 
 Instead of manually cloning a repository and using the `scan` command, `scan-git` handles the entire process in a single step.

@@ -18,7 +18,6 @@
 
 **Advanced Topics**
 * [[Customizing Scan Operations]]
-* [[Optimizing Recurring Scans]]
 
 **Help & Support**
 * [[FAQ]]

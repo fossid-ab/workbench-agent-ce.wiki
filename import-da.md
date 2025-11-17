@@ -1,9 +1,5 @@
 # Command Guide: import-da
 
-Import dependency analysis results from ORT or FossID-DA.
-
-## Description
-
 The `import-da` command imports results from ORT or FossID-DA into a Scan. This allows you to run ORT or FossID-DA within a build context (such as a CI/CD pipeline) and then upload the results into Workbench - removing the need to run Dependency Analysis within Workbench.
 
 ## Usage

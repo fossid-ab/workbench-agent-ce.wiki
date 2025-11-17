@@ -1,9 +1,5 @@
 # Command Guide: quick-scan
 
-Quick analysis of individual files without creating Projects or Scans in Workbench.
-
-## Description
-
 The `quick-scan` command takes in a single file and runs a signature scan against it without creating a project or scan in Workbench. 
 
 This is ideal for quick checks during development when using Generative AI assistants to operate on files.
