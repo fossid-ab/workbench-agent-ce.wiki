@@ -23,4 +23,4 @@ workbench-agent quick-scan ./path/to/file --raw > scan.json
 
 ## Customizing the Quick Scan Operation
 
-To learn what other arguments are available, visit [[Customizing-Scan-Operations]].
+To learn what other arguments are available, visit [[Customizing Scan Operations]].

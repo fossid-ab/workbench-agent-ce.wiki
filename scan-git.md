@@ -61,4 +61,4 @@ These parameters control how the Git repository is cloned and which reference to
 
 ## Customizing the Scan Operation
 
-To learn what other arguments are available, visit [[Customizing-Scan-Operations]].
+To learn what other arguments are available, visit [[Customizing Scan Operations]].

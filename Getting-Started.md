@@ -2,7 +2,7 @@
 
 Welcome to Workbench Agent CE! This guide will help you get up and running quickly.
 
-New to FossID? We recommend first reviewing the [[Core-Concepts]] to learn about projects, scans, and other terms.
+New to FossID? We recommend first reading [[Core Concepts]] to learn about projects, scans, and other terms.
 
 ## Prerequisites
 

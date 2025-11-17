@@ -41,4 +41,4 @@ These parameters control how uploaded archive files are extracted and processed 
 
 ## Customizing the Scan Operation
 
-To learn what other arguments are available, visit [[Customizing-Scan-Operations]].
+To learn what other arguments are available, visit [[Customizing Scan Operations]].

@@ -30,4 +30,4 @@ The Workbench Agent will automatically find Toolbox if it's in the PATH. Otherwi
 | **--fossid-toolbox-path** PATH | Path to fossid-toolbox executable |
 
 ## Customizing the Scan Operation
-To learn what other arguments are available, visit [[Customizing-Scan-Operations]].
+To learn what other arguments are available, visit [[Customizing Scan Operations]].

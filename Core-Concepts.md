@@ -1,6 +1,6 @@
 # Core Concepts
 
-This page explains the fundamental concepts of FossID Workbench and Workbench Agent.
+This page explains fundamental concepts in FossID Workbench and the Workbench Agent.
 
 ## Projects and Scans
 The hierarchy in Workbench consists of two levels: Projects and Scans. 
@@ -26,15 +26,13 @@ Regardless of how you provide the code to scan, you can run various scan operati
 * License and Copyright Extraction - finds file-level licenses and copyrights
 * Dependency Analysis - processes package manager manifests to calculate dependencies
 
-Visit [[Customizing-Scan-Operations]] for more information on each of these.
+Visit [[Customizing Scan Operations]] for more information on each of these.
 
 ## Ways to Identify OSS
 When using Signature Scanning, you will confirm the presence of Unmanaged Open Source by Performing Identifications. You can either manually or automatically apply Identifications, depending on your desired workflow.
 * Automatic Identification: Workbench identify any OSS using the most likely match, which you then review and correct as needed
 * Manual Identification: Audit your code as an Auditor would, reviewing matches and ultimately choosing the correct one
 
-Visit [[Optimizing-Recurring-Scans]] to learn how to reduce Identification work over time.
-
 ## What's Next?
-With this base understanding, you're now ready for the [[Getting-Started]] guide!
+With this base understanding, you're now ready for the [[Getting Started]] guide!
 
