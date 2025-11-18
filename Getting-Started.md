@@ -141,4 +141,4 @@ docker run \
 
 ## What's Next?
 
-Become familiar with each command by visiting its respective Wiki pages! We also recommend visiting [[Customizing Scan Operations]] to learn about the other flags you can provide to the Workbench Agent beyond these minimal examples.
+Become familiar with each command by visiting its respective Wiki page! We also recommend reading [[Customizing Scan Operations]] to learn additional parameters beyond these minimal examples.
