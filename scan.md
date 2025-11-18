@@ -26,7 +26,7 @@ workbench-agent scan \
     --project-name my-project \
     --scan-name my-scan \
     --path ./path/to/code \
-    --delta-only
+    --delta-scan
 
 ```
 
