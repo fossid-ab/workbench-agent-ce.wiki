@@ -17,7 +17,8 @@
 * [[quick-scan]]
 
 **Advanced Topics**
-* [[Customizing Scan Operations]]
+* Advanced Scan Configuration: [[Customizing Scan Operations]]
+* SDK Instructions: [[API QuickStart]]
 
 **Help & Support**
 * [[FAQ]]
