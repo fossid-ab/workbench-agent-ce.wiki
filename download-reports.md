@@ -12,29 +12,32 @@ To see the Help for the `download-reports` command, execute the following:
 workbench-agent download-reports -h
 ```
 
-### Usage Examples
+## Usage Examples
 
+### Example 1: Download all Project reports
 ```bash
-# Example - download all project reports
 workbench-agent download-reports \
     --project-name my-project \
     --scan-name my-scan \
     --report-scope project
+```
 
-# Example - download all scan reports
+### Example 2: Download all Scan reports
+```bash
 workbench-agent download-reports \
     --project-name my-project \
     --scan-name my-scan \
     --report-scope scan
+```
 
-# Example - download scan SPDX and Excel reports to a custom path
+### Example 3: Download scan SPDX and Excel reports to a custom path
+```bash
 workbench-agent download-reports \
     --project-name my-project \
     --scan-name my-scan \
     --report-scope scan \
     --report-type spdx,xlsx \
     --report-save-path ./reports
-
 ```
 
 ## Report Configuration

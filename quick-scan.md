@@ -11,13 +11,15 @@ To see the Help for the `quick-scan` command, execute the following:
 workbench-agent quick-scan -h
 ```
 
-### Usage Examples
+## Usage Examples
 
+### Quick scan a single file
 ```bash
-# Quick scan a single file
 workbench-agent quick-scan ./path/to/file.js
+```
 
-# Quick scan a file, save JSON results to a file
+### Quick scan a file, save raw JSON results to a file
+```bash
 workbench-agent quick-scan ./path/to/file --raw > scan.json
 ```
 

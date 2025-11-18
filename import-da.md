@@ -10,7 +10,7 @@ To see the Help for the `import-da` command, execute the following:
 workbench-agent import-da -h
 ```
 
-### Usage Examples
+## Usage Examples
 
 ```bash
 # Example - import ORT or FossID-DA analyzer result JSON

@@ -2,6 +2,8 @@
 
 This page covers parameters that customize the scan operations including what scan types run, how identifications are handled and reused, and other adjustments.
 
+> For more information, reference the [How to Tune Scan Settings](https://fossid.atlassian.net/servicedesk/customer/kb/view/736886785?source=shareable-url) Best Practice Guide.
+
 ## Scan Types to Run
 Applies to: `scan`, `scan-git`, and `blind-scan`
 

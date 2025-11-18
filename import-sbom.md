@@ -12,12 +12,12 @@ To see the Help for the `import-sbom` command, execute the following:
 workbench-agent import-sbom -h
 ```
 
-### Usage Examples
+## Usage Examples
 
 ```bash
 # Example - import SPDX SBOM
 workbench-agent import-sbom \
     --project-name my-project \
     --scan-name sbom-import \
-    --file sbom.spdx.json
+    --path ./sbom.spdx.json
 ```

@@ -1,14 +1,14 @@
 # Workbench SDK - Quick Start Guide
 
-## Overview
+Inside the /api folder is a Python SDK for interacting with the FossID Workbench API.
 
-Inside the /api folder is a Python SDK for interacting with the FossID Workbench API. 
+## Requirements
+- Python 3.9 or higher
+- Access to a FossID Workbench instance (version 24.3.0+)
+- Workbench API credentials (URL, username, and API token)
 
 ## Installation
-
-### From Source (Current Setup)
-
-Since the SDK is embedded in the workbench-agent package:
+The SDK is embedded in the workbench-agent package:
 
 ```bash
 # Clone the repository
@@ -19,12 +19,6 @@ cd workbench-agent-ce
 pip install .
 ```
 
-### Requirements
-
-- Python 3.9 or higher
-- Access to a FossID Workbench instance (version 24.3.0+)
-- Workbench API credentials (URL, username, and API token)
-
 ### Version Compatibility
 
 The SDK checks version compatibility when connecting to Workbench:
@@ -34,7 +28,7 @@ The SDK checks version compatibility when connecting to Workbench:
   - SDK 24.3.x → Workbench 24.3.x
   - SDK 25.2.x → Workbench 25.2.x (future)
 
-If the Workbench server version is incompatible, a `CompatibilityError` is raised on initialization.
+If the Workbench version is incompatible, a `CompatibilityError` is raised.
 
 ## Quick Start
 
@@ -117,7 +111,6 @@ Services coordinate multiple API calls for complex workflows:
 ### When to use Clients vs Services
 - **Use Clients** when you want fine control over API operations
 - **Use Services** when you want high-level workflows that handle multiple steps
-
 
 
 ## Error Handling

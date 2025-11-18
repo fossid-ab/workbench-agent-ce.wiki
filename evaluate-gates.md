@@ -14,20 +14,21 @@ To see the Help for the `evaluate-gates` command, execute the following:
 workbench-agent evaluate-gates -h
 ```
 
-### Usage Examples
+## Usage Examples
 
+### Example 1: - No Failure conditions
 ```bash
-# Example - evaluate gates with default policy; no failures
 workbench-agent evaluate-gates \
     --project-name my-project \
     --scan-name my-scan
+```
 
-# Example - evaluate gates but fail if files are Pending Identification
+### Example 2: Fail if any files are Pending Identification
+```bash
 workbench-agent evaluate-gates \
     --project-name my-project \
     --scan-name my-scan \
     --fail-on-pending
-
 ```
 
 ## Customizing Failing Gates
@@ -39,5 +40,3 @@ By default, all gates are evaluated in a non-failing mode. To fail a pipeline in
 | **--fail-on-vuln-severity** SEVERITY | Fail if vulnerabilities of this severity OR HIGHER are found (Options: critical, high, medium, low) |
 | **--fail-on-pending** | Fail the gate if any files are found in the 'Pending Identification' state |
 | **--fail-on-policy** | Fail the gate if any policy violations are found |
-
-

@@ -1,15 +1,17 @@
 # Welcome to the Workbench Agent CE Wiki
 
-The **Workbench Agent** is a command-line tool for interacting with **FossID Workbench**. This Community Edition (CE) is maintained by FossID's Customer Success Team and provides a command-based interface for operations such as scanning, retrieving results, evaluating gates in CI/CD, and more.
+The **Workbench Agent** is a tool for interacting with **FossID Workbench**. 
 
-> 💡 **New to Workbench Agent?** Start with the [[Getting Started]] guide to get up and running!
+This Community Edition (CE) maintained by FossID's Customer Success Team provides a command-based interface for scanning, retrieving results, evaluating gates in CI/CD, and more.
+
+> **New to FossID?** We recommend starting with [[Core Concepts]] to learn FossID concepts such as `Projects`, `Scans`, and others mentioned in this Wiki.
 
 ---
 
 ## 📖 Documentation
 
 ### Essential Guides
-- **[[Getting Started]]** - Installation, configuration, and your first scan
+- **[[Getting Started]]** - Installation, configuration, and running a scan
 - **[[Core Concepts]]** - Understanding projects, scans, and identification workflows
 
 ### Command Reference

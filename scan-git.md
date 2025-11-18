@@ -1,8 +1,8 @@
 # Command Guide: scan-git
 
-The `scan-git` command clones a Git repository and scans it in FossID Workbench. This command supports scanning specific branches, tags, or commits, making it ideal for CI/CD integration and automated compliance workflows.
+The `scan-git` command clones a Git repository branch, tag, or commit for scanning. It uses Git to clone repositories, making it ideal for continually scanning a codebase with minimal file transfer overhead.
 
-Instead of manually cloning a repository and using the `scan` command, `scan-git` handles the entire process in a single step.
+> While public repositories can be cloned and analyzed without additional configuration, you'll need to follow the steps in [Git SCM Integration](https://fossid.atlassian.net/servicedesk/customer/kb/view/372703234?source=shareable-url) to analyze Private repositories.
 
 ## Usage
 
@@ -12,30 +12,33 @@ To see the Help for the `scan-git` command, execute the following:
 workbench-agent scan-git -h
 ```
 
-### Usage Examples
+## Usage Examples
 
+### Example 1: Scanning a Branch
 ```bash
-# Example - scan a branch
 workbench-agent scan-git \
     --project-name my-git-project \
     --scan-name branch-develop \
     --repo-url https://github.com/user/repo.git \
     --git-branch develop
+```
 
-# Example - scan a tag
+### Example 2: Scanning a Tag
+```bash
 workbench-agent scan-git \
     --project-name my-git-project \
     --scan-name tag-v1.2.3 \
     --repo-url https://github.com/user/repo.git \
     --git-tag v1.2.3
+```
 
-# Example - scan a commit
+### Example 3: Scanning a Commit
+```bash
 workbench-agent scan-git \
     --project-name my-project \
     --scan-name commit-abc123def456 \
     --repo-url https://github.com/user/repo.git \
     --commit abc123def456
-
 ```
 
 ## Adjusting Git Clone Settings
