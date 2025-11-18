@@ -14,7 +14,7 @@ New to FossID? We recommend first reading [[Core Concepts]] to learn about proje
 
 ```bash
 # Clone the Repository:
-git clone github.com/fossid-ab/workbench-agent-ce
+git clone https://github.com/fossid-ab/workbench-agent-ce
 cd workbench-agent-ce
 
 #Install Dependencies:
