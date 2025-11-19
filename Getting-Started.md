@@ -84,8 +84,8 @@ workbench-agent \
 When running in a container, mount a volume with the scan target.
 ```bash
 docker run \
-    --env-file .env \
-    -v ./src:/src \
+    --env-file "*.env" \
+    -v "*./src:/src" \
     workbench-agent:latest \
     quick-scan \
     --path /src/file.java
@@ -104,7 +104,7 @@ workbench-agent scan \
 When running in a container, mount a volume with the scan target.
 ```bash
 docker run \
-    --env-file .env \
+    --env-file ".env" \
     -v ./src:/src \
     workbench-agent:latest \
     scan \
@@ -130,7 +130,7 @@ When running in a container, no need to mount a volume.
 ```bash
 # Clone a Git Repo Branch to a Workbench Project/Scan for analysis
 docker run \
-    --env-file .env \
+    --env-file ".env" \
     workbench-agent:latest \
     scan-git \
     --project-name git-project \
