@@ -11,13 +11,15 @@ Before you continue, ensure you have access to:
 
 Once all prerequisites are met, continue!
 
-## Easy Install: Pull the Container from GHCR
-This repo publishes a public container image you can pull with:
+## Step 1: Easy Install - Pull the Container from GHCR
+This repo publishes a public container image you can pull and verify with:
 ```bash
-docker pull ghcr.io/fossid-ab/workbench-agent-ce:latest
+docker run ghcr.io/fossid-ab/workbench-agent-ce:latest --help
 ```
 
-## Manual Install: Download & Build the Workbench Agent
+Running with `--help` shows the Help message and lets you know the container is ready!
+
+## Step 1: Manual Install - Download & Build the Workbench Agent
 If you want to run with Python or build your own image, follow these steps:
 
 ### First, Clone the Repo
@@ -41,9 +43,6 @@ pip install .
 
 ## Verify Install: Check the main help message
 ```bash
-# If running the container from GHCR
-docker run ghcr.io/fossid-ab/workbench-agent:latest --help
-
 # If you built your own image:
 docker run workbench-agent:latest --help
 
