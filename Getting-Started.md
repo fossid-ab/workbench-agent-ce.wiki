@@ -9,7 +9,17 @@ Before you continue, ensure you have access to:
 - Docker (if running a container)
 - A sample codebase to analyze
 
-## Step 1: Install the Workbench Agent
+Once all prerequisites are met, continue!
+
+## Easy Install: Pull the Container from GHCR
+This repo publishes a public container image you can pull with:
+```bash
+docker pull ghcr.io/fossid-ab/workbench-agent-ce:latest
+```
+
+## Manual Install: Download & Build the Workbench Agent
+If you want to run with Python or build your own image, follow these steps:
+
 ### First, Clone the Repo
 First, clone the repository.
 ```bash
@@ -29,9 +39,12 @@ python -m venv .env
 pip install .
 ```
 
-### Finally, verify it works with the main help message
+## Verify Install: Check the main help message
 ```bash
-# If running the container
+# If running the container from GHCR
+docker run ghcr.io/fossid-ab/workbench-agent:latest --help
+
+# If you built your own image:
 docker run workbench-agent:latest --help
 
 # If running the module directly
