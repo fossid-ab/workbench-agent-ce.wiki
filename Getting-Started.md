@@ -32,7 +32,7 @@ cd workbench-agent-ce
 ### Next, Prepare the Workbench Agent
 To run the Workbench Agent as a container, build the image!
 ```bash
-docker build -t workbench-agent:latest .
+docker build -t workbench-agent-ce:latest .
 ```
 
 Otherwise, create a virtual environment and install dependencies.
@@ -44,7 +44,7 @@ pip install .
 ## Verify Install: Check the main help message
 ```bash
 # If you built your own image:
-docker run workbench-agent:latest --help
+docker run workbench-agent-ce:latest --help
 
 # If running the module directly
 workbench-agent --help
@@ -60,7 +60,7 @@ The Workbench Agent needs credentials to Workbench for most operations. These ca
 If running a container, you have a few options:
 ```bash
 # Directly pass the values
-docker run workbench-agent:latest \
+docker run workbench-agent-ce:latest \
     --api-url <url> \
     --api-user <user> \
     --api-token <token> \
@@ -71,12 +71,12 @@ docker run \
     -e WORKBENCH_URL <url> \
     -e WORKBENCH_USER <user> \
     -e WORKBENCH_TOKEN <token> \
-    workbench-agent:latest --help
+    workbench-agent-ce:latest --help
 
 # Pass Environment Variables Using a .env file
 docker run \
     --env-file /path/to/.env \
-    workbench-agent:latest --help
+    workbench-agent-ce:latest --help
 ```
 
 Be sure to specify `-e` or `--env-file` before the image name. We recommend not exposing sensitive data in commands; use a `.env` file locally or pass secrets using Environment Variables when running in CI/CD. 
@@ -98,7 +98,7 @@ When running in a container, mount a volume with the scan target.
 docker run \
     --env-file "*.env" \
     -v "*./src:/src" \
-    workbench-agent:latest \
+    workbench-agent-ce:latest \
     quick-scan \
     --path /src/file.java
 ```
@@ -118,7 +118,7 @@ When running in a container, mount a volume with the scan target.
 docker run \
     --env-file ".env" \
     -v ./src:/src \
-    workbench-agent:latest \
+    workbench-agent-ce:latest \
     scan \
     --project-name my-project \
     --scan-name my-scan \
@@ -143,7 +143,7 @@ When running in a container, no need to mount a volume.
 # Clone a Git Repo Branch to a Workbench Project/Scan for analysis
 docker run \
     --env-file ".env" \
-    workbench-agent:latest \
+    workbench-agent-ce:latest \
     scan-git \
     --project-name git-project \
     --scan-name git-scan \
