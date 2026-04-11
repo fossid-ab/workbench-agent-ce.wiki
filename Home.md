@@ -1,8 +1,8 @@
 # Welcome to the Workbench Agent CE Wiki
 
-The **Workbench Agent** is a tool for interacting with **FossID Workbench**. 
+The **Workbench Agent** is a CLI for interacting with **FossID Workbench**. 
 
-This Community Edition (CE) maintained by FossID's Customer Success Team provides a command-based interface for scanning, retrieving results, evaluating gates in CI/CD, and more.
+This Community Edition (CE) maintained by FossID's Customer Success Team provides functionality for scanning, retrieving results, evaluating gates in CI/CD, and more.
 
 > **New to FossID?** We recommend starting with [[Core Concepts]] to learn FossID concepts such as `Projects`, `Scans`, and others mentioned in this Wiki.
 
@@ -10,27 +10,30 @@ This Community Edition (CE) maintained by FossID's Customer Success Team provide
 
 ## 📖 Documentation
 
-### Essential Guides
+### Essential Reading
+- **[[Core Concepts]]** - Understanding projects, scans, and workflows
 - **[[Getting Started]]** - Installation, configuration, and running a scan
-- **[[Core Concepts]]** - Understanding projects, scans, and identification workflows
 
 ### Command Reference
 Reference the Documentation for each command to learn its usage and use cases:
 
 | Command | Description |
 |---------|-------------|
-| **[[scan]]** | Upload Local Files or Directories to Workbench for Scanning |
-| **[[blind-scan]]** | Hash a Local Scan Target and only Upload Hashes to Workbench for Scanning |
+| **[[scan]]** | Upload Files or Directories to Workbench for Scanning |
+| **[[blind-scan]]** | Hash a Scan Target and Upload Hashes to Workbench for Scanning |
 | **[[scan-git]]** | Scan a Git Repository by cloning a branch, tag, or commit |
 | **[[import-da]]** | Import dependency analysis results from ORT or FossID-DA |
-| **[[import-sbom]]** | Import SPDX or CycloneDX SBOMs for viewing in Workbench |
-| **[[show-results]]** | Show various kinds of results for a completed scan |
-| **[[evaluate-gates]]** | Evaluate and enforce quality gates in your CI/CD pipelines |
-| **[[download-reports]]** | Generate various reports from Workbench (Excel, SPDX, CycloneDX) |
+| **[[import-sbom]]** | Import SPDX or CycloneDX SBOMs into Workbench |
+| **[[show-results]]** | Show scan results or save to JSON for processing |
+| **[[evaluate-gates]]** | Evaluate and enforce gates in your CI/CD pipelines |
+| **[[download-reports]]** | Generate Workbench reports (Excel, SPDX, CycloneDX) |
 | **[[quick-scan]]** | Quickly analyze a single file |
 
-### Advanced Topics
-- **[[Customizing Scan Operations]]** - Scan Types to Run, Identification Reuse, and more
+### Which Scan Method should you use?
+The difference between Scan, Blind-Scan, and Scan-Git is how a codebase is onboarded into Workbench for scanning. You can mix and match based on the use case.
+
+### Can I change scanning behaviors?
+Regardless of which scan method you use, all three have settings for which scans run, Identification Reuse, and more. Please reference **[[Customizing Scan Operations]]** for more information on the settings you can change.
 
 ### Additional Resources
 - **[[FAQ]]** - Frequently asked questions
