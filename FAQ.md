@@ -6,11 +6,11 @@ Frequently asked questions about Workbench Agent CE.
 
 ### What is Workbench Agent CE?
 
-Workbench Agent CE is a command-line tool for interacting with FossID Workbench. It's maintained by FossID's Customer Success Team on a best-effort basis. The "CE" stands for Community Edition.
+Workbench Agent CE is a CLI for interacting with FossID Workbench. The "CE" stands for Community Edition, since it's maintained by FossID's Customer Success Team. 
 
 ### Do I need a FossID Workbench instance?
 
-Yes. Workbench Agent CE is a client tool that connects to a FossID Workbench server. You need:
+Yes. Workbench Agent CE depends on a FossID Workbench server. You need:
 - A FossID Workbench instance (cloud or on-premise)
 - API credentials (username and token)
 
@@ -48,14 +48,6 @@ For maximum security, use [[blind-scan]] which only uploads file hashes.
 
 ### Can I scan without uploading source code to Workbench?
 
-Yes! Use blind scanning:
-
-```bash
-workbench-agent blind-scan /path/to/code
-```
-
-Only file hashes are uploaded, not actual source code.
-
-See [[blind-scan]] for details.
+Yes! See [[blind-scan]] for details.
 
 
