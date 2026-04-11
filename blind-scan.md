@@ -2,9 +2,7 @@
 
 The `blind-scan` command works the same as the `scan` command with the key difference that it first uses `fossid-toolbox` to generate hashes of the scan target. Instead of uploading source code to Workbench, it uploads the hashes.  
 
-While results are the same when running a Blind Scan, the review panel for comparing your code side by side with KB matches will not be available, making it ideal for sensitive codebases where only the matches should be visible and nothing else.
-
-> FossID Toolbox must be installed for Blind Scanning. Don't have it? Visit [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) for a step by step guide around setting it up.
+While results are the same when running a Blind Scan, the panel for comparing your code side by side with KB matches will not be available, making it ideal for sensitive codebases where only the matches should be visible and nothing else.
 
 ## Usage
 To see the Help for the `blind-scan` command, execute the following:
@@ -25,7 +23,10 @@ workbench-agent blind-scan \
 ```
 
 ## Providing the Toolbox Executable
-The Workbench Agent will automatically find Toolbox if it's in the PATH. Otherwise, you can specify where it can find Toolbox with the following parameter:
+
+Blind Scanning uses FossID Toolbox for hash generation. Don't have it? The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up on your system. 
+
+The Workbench Agent automatically finds Toolbox if it's in the PATH. Otherwise, you can specify the location of the Toolbox executable with the following parameter: 
 
 | Parameter | Description |
 |---------|-------------|
