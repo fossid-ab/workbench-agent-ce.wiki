@@ -21,6 +21,14 @@ workbench-agent scan \
     --path /path/to/code.zip
 ```
 
+## Incremental Uploads
+
+By default, the scan content is cleared before files are uploaded. To only upload changed files to a scan while keeping the existing files intact, use incremental uploads.
+
+| Parameter | Description |
+|---------|-------------|
+| **--incremental-upload** | Does not clear scan content before upload (Default: false) |
+
 ## Controlling Archive Extraction
 
 These parameters control how uploaded archive files are extracted and processed prior to scanning.
