@@ -1,4 +1,4 @@
-# Getting Started - Container
+# Container Getting Started
 
 Welcome to the Workbench Agent CE! This guide will help you get up and running using a container.
 

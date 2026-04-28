@@ -11,8 +11,8 @@ This Community Edition (CE) maintained by FossID's Customer Success Team provide
 ## 📖 Documentation
 
 ### Getting Started
-- **[[Getting Started - Container]]** - Running WB-Agent as a Container
-- **[[Getting Started - Python]]** - Running WB-Agent with Python
+- **[[Container Getting Started]]** - Running WB-Agent as a Container
+- **[[Python Getting Started]]** - Running WB-Agent with Python
 
 ### Command Reference
 Reference the Documentation for each command to learn its usage and use cases:

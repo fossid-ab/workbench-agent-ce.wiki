@@ -3,8 +3,8 @@
 **Getting Started**
 * [[Home]]
 * [[Core Concepts]]
-* [[Getting Started - Python]]
-* [[Getting Started - Container]]
+* [[Python Getting Started]]
+* [[Container Getting Started]]
 
 **Command Reference**
 * [[scan]]
