@@ -10,9 +10,9 @@ This Community Edition (CE) maintained by FossID's Customer Success Team provide
 
 ## 📖 Documentation
 
-### Essential Reading
-- **[[Core Concepts]]** - Understanding projects, scans, and workflows
-- **[[Getting Started]]** - Installation, configuration, and running a scan
+### Getting Started
+- **[[Getting Started - Container]]** - Running WB-Agent as a Container
+- **[[Getting Started - Python]]** - Running WB-Agent with Python
 
 ### Command Reference
 Reference the Documentation for each command to learn its usage and use cases:
@@ -42,7 +42,6 @@ Regardless of which scan method you use, all three have settings for which scans
 
 ## 🔗 Important Links
 
-- **[Official Workbench Agent](https://github.com/fossid-ab/workbench-agent)** - Engineering-supported version
 - **[Report Issues](https://github.com/fossid-ab/workbench-agent-ce/issues)** - File Bug Reports and Improvement Ideas
 - **[FossID Support Portal](https://support.fossid.com)** - Get help from CS and Support Teams
 

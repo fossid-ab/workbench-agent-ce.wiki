@@ -1,8 +1,8 @@
 # Command Guide: blind-scan
 
-The `blind-scan` command works the same as the `scan` command with the key difference that it first uses `fossid-toolbox` to generate hashes of the scan target. Instead of uploading source code to Workbench, it uploads the hashes.  
+The `blind-scan` command works the same as the `scan` command. The key difference that it uses `fossid-toolbox` to hash the scan target. Instead of uploading source code to Workbench, it uploads these hashes.  
 
-While results are the same when running a Blind Scan, the panel for comparing your code side by side with KB matches will not be available, making it ideal for sensitive codebases where only the matches should be visible and nothing else.
+While results are the same with a Blind Scan, the panel for comparing your code side by side with KB matches is not available, making it ideal for sensitive codebases where only matches should be visible and nothing else.
 
 ## Usage
 To see the Help for the `blind-scan` command, execute the following:

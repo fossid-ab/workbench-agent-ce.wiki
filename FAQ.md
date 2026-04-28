@@ -20,7 +20,7 @@ Yes, Workbench Agent CE is free and open source (MIT License). However, you stil
 
 ### Which Python versions are supported?
 
-Python 3.9 or higher is required. Python 3.10 or 3.11 is recommended.
+Python 3.10 or higher is required. Python 3.13 is recommended.
 
 ### Where do I get API credentials?
 

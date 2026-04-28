@@ -3,7 +3,7 @@
 Inside the /api folder is a Python SDK for interacting with the FossID Workbench API.
 
 ## Requirements
-- Python 3.9 or higher
+- Python 3.10 or higher
 - Access to a FossID Workbench instance (version 24.3.0+)
 - Workbench API credentials (URL, username, and API token)
 
@@ -24,9 +24,6 @@ pip install .
 The SDK checks version compatibility when connecting to Workbench:
 
 - **Minimum Required Version**: Workbench 24.3.0
-- **SDK Version Strategy**: once the SDK is separated to its own repo, SDK versions will match Workbench versions
-  - SDK 24.3.x → Workbench 24.3.x
-  - SDK 25.2.x → Workbench 25.2.x (future)
 
 If the Workbench version is incompatible, a `CompatibilityError` is raised.
 
