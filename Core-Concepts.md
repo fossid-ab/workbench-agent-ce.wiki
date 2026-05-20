@@ -28,11 +28,13 @@ Regardless of how you provide the code to scan, you can run various scan operati
 
 ## Ways to Identify OSS
 When using Signature Scanning, you will confirm the presence of Unmanaged Open Source by Performing Identifications. You can either manually or automatically apply Identifications, depending on your desired workflow.
-* **Automatic Identification**: Workbench identify any OSS using the most likely match, which you then review and correct as needed
+* **Automatic Identification**: Workbench creates Identifications using the top scored match, which you then review and correct as needed
 * **Manual Identification**: Audit your code as an Auditor would, reviewing matches and ultimately choosing the correct one
 
 Visit [[Customizing Scan Operations]] for more information on each of these.
 
 ## What's Next?
-With this base understanding, you're now ready for the [[Getting Started]] guide!
+With this base understanding, you're now ready to get started! 
+- **[[Container Getting Started]]** - Run WB-Agent as a Container
+- **[[Python Getting Started]]** - Run WB-Agent with Python
 
