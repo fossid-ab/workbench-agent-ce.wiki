@@ -10,6 +10,7 @@ The **Workbench Agent** is a CLI for interacting with **FossID Workbench** and p
 
 ### Getting Started
 - **[[Container Getting Started]]** - Running WB-Agent as a Container
+- **[[Container Image with Toolbox]]** - Bake FossID Toolbox into a local image
 - **[[Python Getting Started]]** - Running WB-Agent with Python
 
 ### Command Reference

@@ -24,7 +24,7 @@ workbench-agent blind-scan \
 
 ## Providing the Toolbox Executable
 
-Blind Scanning uses FossID Toolbox for hash generation. Don't have it? The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up on your system. 
+Blind Scanning uses FossID Toolbox for hash generation. Don't have it? The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up on your system. To include Toolbox in a container image, see [[Container Image with Toolbox]]. 
 
 The Workbench Agent automatically finds Toolbox if it's in the PATH. Otherwise, you can specify the location of the Toolbox executable with the following parameter: 
 

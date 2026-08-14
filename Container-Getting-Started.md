@@ -39,6 +39,8 @@ docker run workbench-agent-ce:latest --help
 
 Seeing the Help message lets you know the container is ready!
 
+The published image does not include FossID Toolbox. To bake Toolbox in for [[blind-scan]] or [[analyze]], see [[Container Image with Toolbox]].
+
 ## Step 2: Configure Credentials
 The Workbench Agent needs credentials to Workbench. These can be provided with `--api-url`, `--api-user`, and `--api-token`. Workbench Agent can also read these from environment variables:
 

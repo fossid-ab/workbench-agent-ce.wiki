@@ -42,7 +42,7 @@ If Toolbox lists no first-party sources, the KB scan is skipped and only the dep
 - The build tool for the chosen ecosystem (see the ecosystem page)
 - Workbench credentials (`WORKBENCH_URL`, `WORKBENCH_USER`, `WORKBENCH_TOKEN`, or the `--api-*` flags)
 
-`analyze` should run on a host or CI image that already has Toolbox and the build tool. The Agent container image does not bundle those.
+`analyze` runs best on a host or CI image that has Toolbox and the build tool. The container in GHCR does not have those; to build an image with Toolbox, see [[Container Image with Toolbox]].
 
 ## Common Parameters
 

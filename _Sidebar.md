@@ -21,6 +21,7 @@
 
 **Advanced Topics**
 * Advanced Scan Configuration: [[Customizing Scan Operations]]
+* [[Container Image with Toolbox]]
 * SDK Instructions: [[API QuickStart]]
 
 **Help & Support**
