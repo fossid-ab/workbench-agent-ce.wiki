@@ -32,7 +32,7 @@ Reference the Documentation for each command to learn its usage and use cases:
 ### Which Scan Method should you use?
 The difference between Scan, Blind-Scan, and Scan-Git is how a codebase is onboarded into Workbench for scanning. You can mix and match based on the use case.
 
-Use **[[analyze]]** when you want the build tool's own resolved dependency graph (via FossID Toolbox pipeline mode) imported into the same Scan as a first-party KB scan. First pass supports Bazel; see [[analyze-bazel|analyze (Bazel)]].
+Use **[[analyze]]** when you want the build tool's own resolved dependency graph (via FossID Toolbox pipeline mode) imported into the same Scan as a first-party KB scan. First pass supports Bazel; see [[analyze (Bazel)|analyze-bazel]].
 
 ### Can I change scanning behaviors?
 Regardless of which scan method you use, all three have settings for which scans run, Identification Reuse, and more. Please reference **[[Customizing Scan Operations]]** for more information on the settings you can change.

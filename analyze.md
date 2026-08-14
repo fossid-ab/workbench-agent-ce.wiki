@@ -20,7 +20,7 @@ workbench-agent analyze -h
 
 | Ecosystem | Status | Guide |
 |-----------|--------|-------|
-| **bazel** | Available | [[analyze-bazel\|analyze (Bazel)]] |
+| **bazel** | Available | [[analyze (Bazel)\|analyze-bazel]] |
 | **gradle** | Coming later | — |
 | **maven** | Coming later | — |
 
