@@ -7,6 +7,8 @@ This page covers parameters that customize the scan operations including what sc
 ## Scan Types to Run
 Applies to: `scan`, `scan-git`, and `blind-scan`
 
+`analyze` runs Dependency Analysis via FossID Toolbox (pipeline mode) and imports the report. Do not combine it with `--run-dependency-analysis`. The first-party KB scan that `analyze` may run still uses the signature-scan and identification settings below. See [[analyze]].
+
 Regardless of how you provide the code to scan, the following scan operations are available:
 * Signature Scanning - finds unmanaged open source components and code snippets
 * License and Copyright Extraction - find file-level licenses and copyrights

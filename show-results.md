@@ -17,14 +17,14 @@ workbench-agent show-results -h
 ```bash
 # Example - show licenses for a scan
 workbench-agent show-results \
-    --project-name my-project \
-    --scan-name my-scan
+    --project my-project \
+    --scan my-scan
     --show-licenses
 
 # Example - save results to JSON for automation
 workbench-agent show-results \
-    --project-name my-project \
-    --scan-name my-scan \
+    --project my-project \
+    --scan my-scan \
     --show-licenses \
     --result-save-path ./results
 ```

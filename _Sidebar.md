@@ -10,6 +10,8 @@
 * [[scan]]
 * [[scan-git]]
 * [[blind-scan]]
+* [[analyze]]
+  * [[analyze-bazel|analyze (Bazel)]]
 * [[import-da]]
 * [[import-sbom]]
 * [[show-results]]

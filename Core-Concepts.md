@@ -3,7 +3,7 @@
 This page explains fundamental concepts in FossID Workbench and the Workbench Agent.
 
 ## Projects and Scans
-The hierarchy in Workbench consists of two levels: **Projects** and **Scans**. 
+The hierarchy in Workbench consists of two levels: **Projects** and **Scans**. On the CLI, use `--project` and `--scan` (the longer `--project-name` and `--scan-name` still work). 
 
 Projects can represent applications, repositories, or individual components - it depends on you! When deciding what should be a Project, consider the following:
 * User Access, Component Approvals, and License Policies are set at the Project level. 
@@ -17,6 +17,7 @@ Workbench Agent supports the following methods for analyzing code:
 * **Upload Code to Workbench** - provided by the [[scan]] command
 * **Upload Hashes to Workbench** - provided by the [[blind-scan]] command
 * **Clone a Git Repo from Workbench** - provided by the [[scan-git]] command
+* **Analyze a build-tool project** - provided by the [[analyze]] command (Toolbox DA pipeline + optional first-party KB scan)
 
 More information around each method can be found in each command's documentation.
 

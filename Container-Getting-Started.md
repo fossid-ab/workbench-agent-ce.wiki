@@ -96,8 +96,8 @@ docker run \
     -v ./src:/src \
     workbench-agent-ce:latest \
     scan \
-    --project-name my-project \
-    --scan-name my-scan \
+    --project my-project \
+    --scan my-scan \
     --path /src
 ```
 
@@ -109,8 +109,8 @@ docker run \
     --env-file "wb.env" \
     workbench-agent-ce:latest \
     scan-git \
-    --project-name git-project \
-    --scan-name git-scan \
+    --project git-project \
+    --scan git-scan \
     --git-url https://github.com/fossid-ab/workbench-agent-ce \
     --git-branch main
 ```

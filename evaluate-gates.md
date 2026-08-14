@@ -19,15 +19,15 @@ workbench-agent evaluate-gates -h
 ### Example 1: - No Failure conditions
 ```bash
 workbench-agent evaluate-gates \
-    --project-name my-project \
-    --scan-name my-scan
+    --project my-project \
+    --scan my-scan
 ```
 
 ### Example 2: Fail if any files are Pending Identification
 ```bash
 workbench-agent evaluate-gates \
-    --project-name my-project \
-    --scan-name my-scan \
+    --project my-project \
+    --scan my-scan \
     --fail-on-pending
 ```
 
