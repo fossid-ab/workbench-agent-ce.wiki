@@ -1,8 +1,10 @@
 # Command Guide: analyze (Bazel)
 
-This page covers `analyze` with `-e bazel`. For the shared workflow, flags, and prerequisites, see [[analyze]].
+This page covers using the [[analyze]] command with `-e bazel`.
 
-Bazel is different from Maven and Gradle: a single target can pull dependencies from several ecosystems at once (`maven_install`, `crate_universe`, `http_archive`, Bazel Central Registry modules, and others). Toolbox queries `deps(<--bazel-target>)` and emits one dependency graph per source ecosystem, then lists the target's own source files for a KB scan.
+Bazel analysis is scoped per Bazel target. For a Bazel target, Toolbox queries `deps(<--bazel-target>)` and emits the dependency graph. Optionally, it also lists the target's source files for a KB scan.
+
+A `bazel` binary must be installed and able to query the workspace.
 
 ## Usage
 
@@ -14,10 +16,10 @@ workbench-agent analyze -h
 
 | Result | Source | Lands in Workbench as |
 |--------|--------|------------------------|
-| Managed / third-party packages | Toolbox DA pipeline (`analyzer-result.json`) | Dependency Analysis import |
-| First-party / unmanaged sources | Toolbox `--emit-source-files` sidecar, then upload or `--blind-scan` | Signature (KB) scan |
+| Managed / third-party packages | Toolbox DA (`analyzer-result.json`) | Dependencies |
+| First-party / unmanaged sources | Code upload or Blind Scan | Identifications |
 
-Discovery of first-party files is done by Toolbox (`bazel query` of source files in `deps(<target>)`), not by the agent. The agent stages and scans exactly that list. External labels (`@repo//…`) are treated as third-party and stay in the DA report only.
+Toolbox discovers first-party files using a `bazel query` of source files in `deps(<target>)`. The WB-Agent then stages and those files. External labels (`@repo//…`) are treated as third-party and stay in the Dependencies report only.
 
 ## Bazel Parameters
 
@@ -25,17 +27,17 @@ Discovery of first-party files is done by Toolbox (`bazel query` of source files
 |-----------|-------------|
 | **--bazel-target** TARGET | Bazel build label whose `deps()` are analyzed, e.g. `//myapp:app` (Required for `-e bazel`) |
 | **--bazel-path** PATH | Path to the `bazel` / `bazelisk` executable (Default: resolved from `PATH`) |
-| **--bazel-mode** MODE | Force `BZLMOD` or `WORKSPACE` (Default: auto-detected from `MODULE.bazel` / `WORKSPACE`) |
+| **--bazel-mode** MODE | Force `BZLMOD` or `WORKSPACE` (Default: auto-detect `MODULE.bazel` / `WORKSPACE`) |
 
-`--path` must be the **workspace root** — the directory that contains `MODULE.bazel` or `WORKSPACE` / `WORKSPACE.bazel`. It defaults to the current working directory, so you can omit it when you run the Agent from that workspace. Each Bazel module is its own workspace; do not point `--path` at a parent repo that contains several modules unless that parent is the workspace.
+`--path` must point to the **workspace root** that contains `MODULE.bazel`, `WORKSPACE`, or `WORKSPACE.bazel`. It defaults to the current working directory, so you can omit it when running WB-Agent. 
 
-`bazel` (or the binary given to `--bazel-path`) must be installed and able to query the workspace.
+Each Bazel module is its own workspace; do not point `--path` at a parent repo that contains several modules unless that parent is the workspace.
 
 ## First-party Source Scan
 
 By default, listed first-party files are uploaded and signature-scanned (same as [[scan]]). Pass `--blind-scan` to hash them with Toolbox instead (same as [[blind-scan]]).
 
-If Toolbox reports no first-party sources (empty sidecar, or only generated files that are not on disk), the KB scan is skipped and only the dependency graph is imported.
+If Toolbox reports no first-party sources, the Source Scan scan is skipped.
 
 Archive extraction flags (`--recursively-extract-archives`, `--jar-file-extraction`) apply to the default upload path.
 
@@ -77,8 +79,8 @@ workbench-agent analyze \
     --scan bin@HEAD
 ```
 
-The first pipeline run can take a while while Bazel fetches external repos. `--da-timeout` defaults to 3600 seconds.
+Bazel might take a while to fetch external repos. `--da-timeout` defaults to 3600 seconds.
 
 ## Customizing the Scan Operation
 
-Identification reuse, AutoID, limit, and sensitivity apply to the first-party KB scan. Dependency results come from Toolbox. See [[Customizing Scan Operations]] and [[analyze]].
+Identification Reuse, AutoID, limit, and sensitivity apply to the Source Scan. Dependency results come from Toolbox. See [[Customizing Scan Operations]] and [[analyze]].

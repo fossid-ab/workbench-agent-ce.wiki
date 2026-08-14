@@ -11,7 +11,7 @@
 * [[scan-git]]
 * [[blind-scan]]
 * [[analyze]]
-  * [[analyze (Bazel)|analyze-bazel]]
+  * [[Analyzing Bazel|analyze-bazel]]
 * [[import-da]]
 * [[import-sbom]]
 * [[show-results]]
