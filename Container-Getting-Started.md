@@ -1,6 +1,6 @@
 # Container Getting Started
 
-Welcome to the Workbench Agent CE! This guide will help you get up and running using a container.
+This guide will help you get up and running with the Workbench Agent CE as a container.
 
 ## Prerequisites
 Before you continue, ensure you have:

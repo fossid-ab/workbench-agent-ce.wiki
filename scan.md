@@ -1,6 +1,6 @@
 # Command Guide: scan
 
-The `scan` command uploads local files or directories to FossID Workbench for analysis. This is the most common way to provide code to Workbench for analysis. 
+The `scan` command uploads files or directories to Workbench for analysis. This is the most common way to provide Workbench the code to analyze. 
 
 ## Usage
 

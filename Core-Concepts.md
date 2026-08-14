@@ -17,7 +17,7 @@ Workbench Agent supports the following methods for analyzing code:
 * **Upload Code to Workbench** - provided by the [[scan]] command
 * **Upload Hashes to Workbench** - provided by the [[blind-scan]] command
 * **Clone a Git Repo from Workbench** - provided by the [[scan-git]] command
-* **Analyze a build-tool project** - provided by the [[analyze]] command (Toolbox DA pipeline + optional first-party KB scan)
+* **Analyze a Project at Build Time** - provided by the [[analyze]] command
 
 More information around each method can be found in each command's documentation.
 

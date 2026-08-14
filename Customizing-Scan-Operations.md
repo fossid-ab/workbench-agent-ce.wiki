@@ -1,13 +1,11 @@
 # Customizing Scan Operations
 
-This page covers parameters that customize the scan operations including what scan types run, how identifications are handled and reused, and other adjustments.
+These parameters control scan operations including what scan types run, how identifications are handled and reused, and other adjustments.
 
 > For more information, reference the [How to Tune Scan Settings](https://fossid.atlassian.net/servicedesk/customer/kb/view/736886785?source=shareable-url) Best Practice Guide.
 
 ## Scan Types to Run
-Applies to: `scan`, `scan-git`, and `blind-scan`
-
-`analyze` runs Dependency Analysis via FossID Toolbox (pipeline mode) and imports the report. Do not combine it with `--run-dependency-analysis`. The first-party KB scan that `analyze` may run still uses the signature-scan and identification settings below. See [[analyze]].
+Applies to: `scan`, `scan-git`, `blind-scan`, and `analyze`
 
 Regardless of how you provide the code to scan, the following scan operations are available:
 * Signature Scanning - finds unmanaged open source components and code snippets
@@ -22,23 +20,23 @@ Note that Signature Scanning always runs by default. These parameters control wh
 | **--autoid-file-copyrights** | Runs the License Extractor to identify File-Level Copyrights |
 | **--run-dependency-analysis** | Runs Dependency Analysis on Manifest Files present in the File Tree |
 | **--dependency-analysis-only** | Only runs Dependency Analysis, skipping Signature Scans |
-| **--full-file-only** | Remove partial matches (snippets) from Scan results | 
+| **--full-file-only** | Exclude partial matches (snippets) from Scan results | 
 | **--no-wait** | Exits after the Scan process starts, does not wait for completion |
 
 ## Adjusting Signature Scan Behavior
-Applies to: `scan`, `scan-git`, `blind-scan`, and `quick-scan`
+Applies to: `scan`, `scan-git`, `blind-scan`, `analyze`, and `quick-scan`
 
-When running the Signature Scanner, these settings control what and how many matches are returned by the scan server.
+When running the Signature Scan, these settings control the matches returned by the scan server.
 
 | Parameter | Description |
 |---------|-------------|
 | **--limit** | Set the Maximum number of match candidates to return (default 10) |
 | **--sensitivity** | Set how large or small snippets must be to be surfaced as partial matches (default 10) |
 
-## Adjusting ID Assist Behavior
-Applies to: `scan`, `scan-git`, and `blind-scan`
+## Adjusting ID Assist
+Applies to: `scan`, `scan-git`, `analyze`, and `blind-scan`
 
-For Signature Scanning, these settings control the match scoring and noise filtering applied by the scan server.
+For Signature Scanning, these settings control scoring and noise filtering applied by the scan server.
 
 | Parameter | Description |
 |---------|-------------|
@@ -52,7 +50,7 @@ These parameters control how identifications are created and reused during scann
 
 ### Auto-Identification (AutoID)
 
-Adding this parameter tells Workbench to apply the first likely match to any file with a Pending Identification.
+Adding this parameter applies the top scored match to any files with Pending Identifications.
 
 | Parameter | Description |
 |---------|-------------|
@@ -60,7 +58,7 @@ Adding this parameter tells Workbench to apply the first likely match to any fil
 
 ### Identification Reuse
 
-These options allow you to Reuse previous Identifications. These are mutually exclusive; only one can be used at a time:
+These options control Identification Reuse. These are mutually exclusive; only one can be used at a time:
 
 | Parameter | Description |
 |---------|-------------|

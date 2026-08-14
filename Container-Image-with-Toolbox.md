@@ -1,6 +1,6 @@
 # Container Image with Toolbox
 
-The published Workbench Agent CE image (`ghcr.io/fossid-ab/workbench-agent-ce`) does **not** include FossID Toolbox. Toolbox is licensed separately and is downloaded from **FossID Vault**.
+The published Workbench Agent CE image (`ghcr.io/fossid-ab/workbench-agent-ce`) does **not** include FossID Toolbox. Toolbox is distributed separately and can be downloaded from **FossID Vault**.
 
 To run [[blind-scan]] or [[analyze]] from a container, build an image with the Toolbox binary.
 

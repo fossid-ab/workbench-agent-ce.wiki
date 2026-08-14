@@ -37,7 +37,7 @@ Each Bazel module is its own workspace; do not point `--path` at a parent repo t
 
 By default, listed first-party files are uploaded and signature-scanned (same as [[scan]]). Pass `--blind-scan` to hash them with Toolbox instead (same as [[blind-scan]]).
 
-If Toolbox reports no first-party sources, the Source Scan scan is skipped.
+If Toolbox reports no first-party sources, the first-party KB scan is skipped. Pass `--dependency-analysis-only` to skip source discovery and the KB scan entirely.
 
 Archive extraction flags (`--recursively-extract-archives`, `--jar-file-extraction`) apply to the default upload path.
 
@@ -66,7 +66,18 @@ workbench-agent analyze \
     --blind-scan
 ```
 
-### Example 3: Custom Toolbox or Bazel binaries
+### Example 3: Dependency graph only (no first-party KB scan)
+
+```bash
+workbench-agent analyze \
+    -e bazel \
+    --bazel-target //myapp:app \
+    --project my-project \
+    --scan myapp@1.0.0 \
+    --dependency-analysis-only
+```
+
+### Example 4: Custom Toolbox or Bazel binaries
 
 ```bash
 workbench-agent analyze \

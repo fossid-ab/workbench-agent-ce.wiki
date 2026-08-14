@@ -4,7 +4,7 @@ The `analyze` command uses FossID Toolbox to resolve dependencies with a Package
 
 This is different from [[scan]] with `--run-dependency-analysis`, where Workbench runs Dependency Analysis on uploaded manifests; `analyze` performs the analysis locally via Toolbox, then imports it.
 
-> Requires **FossID Toolbox 1.7.11 or later**. Don't have it? The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up on your system.
+> Requires **FossID Toolbox 1.7.11 or later**. The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up.
 
 ## Usage
 
@@ -31,7 +31,7 @@ Pass the ecosystem with `-e` / `--ecosystem`. First pass supports `-e bazel` onl
 3. The agent stages first-party files to either upload them or hash them with `--blind-scan`.
 4. Both sets of results are uploaded to Workbench for analysis. 
 
-If Toolbox lists no first-party sources, the KB scan is skipped and only dependencies are imported.
+If Toolbox lists no first-party sources, the KB scan is skipped and only dependencies are imported. Pass `--dependency-analysis-only` to skip source discovery entirely (Toolbox is not given `--emit-source-files`).
 
 ## Prerequisites
 
@@ -62,6 +62,7 @@ These flags apply to every ecosystem.
 | Parameter | Description |
 |-----------|-------------|
 | **--blind-scan** | Hash first-party sources with Toolbox instead of uploading source content (Default: upload) |
+| **--dependency-analysis-only** | Skip `--emit-source-files` and the first-party KB scan; import the Toolbox DA graph only |
 | **--skip-lac-extraction** | Disable License and Copyright extraction during `--blind-scan` hashing |
 | **--no-wait** | Exit after starting scans / imports instead of waiting |
 

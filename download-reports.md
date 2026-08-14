@@ -2,8 +2,6 @@
 
 The `download-reports` command downloads reports from Workbench. Reports can be generated in various formats including Excel, SPDX, and CycloneDX.
 
-This command is useful for accessing reports interactively or saving Workbench reports as build artifacts in CI/CD.
-
 ## Usage
 
 To see the Help for the `download-reports` command, execute the following:
