@@ -20,7 +20,7 @@ Reference the Documentation for each command to learn its usage and use cases:
 | **[[scan]]** | Upload Files or Directories to Workbench for Scanning |
 | **[[blind-scan]]** | Hash a Scan Target and Upload Hashes to Workbench for Scanning |
 | **[[scan-git]]** | Scan a Git Repository by cloning a branch, tag, or commit |
-| **[[analyze]]** | Run FossID Toolbox DA pipeline mode and import results (Bazel: also KB-scans first-party sources) |
+| **[[analyze]]** | Run Toolbox DA pipeline mode and import results |
 | **[[import-da]]** | Import dependency analysis results from ORT or FossID-DA |
 | **[[import-sbom]]** | Import SPDX or CycloneDX SBOMs into Workbench |
 | **[[show-results]]** | Show scan results or save to JSON for processing |
