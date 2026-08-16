@@ -1,59 +1,75 @@
 # Container Image with Toolbox
 
-The published Workbench Agent CE image (`ghcr.io/fossid-ab/workbench-agent-ce`) does **not** include FossID Toolbox. Toolbox is distributed separately and can be downloaded from **FossID Vault**.
-
-To run [[blind-scan]] or [[analyze]] from a container, build an image with the Toolbox binary.
+The Workbench Agent CE image in GHCR (`ghcr.io/fossid-ab/workbench-agent-ce`) does **not** include FossID Toolbox. These instructions cover building a Container with the Toolbox, which can be downloaded from the **FossID Vault**. With Toolbox, you can run [[blind-scan]] or [[analyze]] using a Workbench Agent CE container.
 
 ## Prerequisites
 
 - Docker or Podman
-- A clone of [workbench-agent-ce](https://github.com/fossid-ab/workbench-agent-ce)
+- Clone the [workbench-agent-ce](https://github.com/fossid-ab/workbench-agent-ce) repository
 - A **Linux** FossID Toolbox binary from FossID Vault
-  - **1.7.5+** for [[blind-scan]]
-  - **1.7.11+** for [[analyze]] (use this if you want both)
+- A Token and Host URL for the FossID KB - these are available in the Vault as well
+- Workbench API credentials (`WORKBENCH_URL`, `WORKBENCH_USER`, `WORKBENCH_TOKEN`)
 
-The default image is `python:3.13-slim` (Linux). A macOS or Windows Toolbox binary will not run in the container. Download the architecture you will build for (typically `linux/amd64`).
+## Step 1: Place the binary
 
-## Step 1: Place the binary in the repo
-
-From the FossID Vault, download Toolbox and save it at the repository root as `fossid-toolbox`:
+Download Toolbox from the Vault and save it as `toolbox/fossid-toolbox`:
 
 ```text
 workbench-agent-ce/
   Dockerfile
-  fossid-toolbox    ← your Vault download
+  toolbox/
+    fossid.conf.dist
+    fossid-toolbox    ← place Toolbox here
   ...
 ```
 
 The repo `.gitignore` ignores this file so it is not committed.
 
-## Step 2: Uncomment the Dockerfile lines
+## Step 2: Add Toolbox credentials
 
-In `Dockerfile`, uncomment the two copy/chmod lines:
+Toolbox reads the KB credentials from a `fossid.conf` file. Duplicate the template:
+
+```bash
+cp toolbox/fossid.conf.dist toolbox/fossid.conf
+```
+
+Then edit `toolbox/fossid.conf` and set:
+
+- `cli_server_host` — KB host (for example `https://us1.foss.id`)
+- `cli_token` — KB token
+
+`toolbox/fossid.conf` is gitignored. Do not commit a filled copy.
+
+## Step 3: Uncomment the Dockerfile lines
+
+In `Dockerfile`, uncomment the copy/chmod lines:
 
 ```dockerfile
-COPY fossid-toolbox /usr/local/bin/fossid-toolbox
+COPY toolbox/fossid-toolbox /usr/local/bin/fossid-toolbox
+COPY toolbox/fossid.conf /usr/local/bin/fossid.conf
 RUN chmod +x /usr/local/bin/fossid-toolbox
 ```
 
-Leave the rest of the file as-is. `/usr/local/bin` is already on `PATH`, so `workbench-agent` will find `fossid-toolbox` without `--fossid-toolbox-path`.
+The resulting image contains your KB token. Keep it local; do not push it to a public registry.
 
-## Step 3: Build and verify
+## Step 4: Build and verify
 
-```bash
-docker build -t workbench-agent-ce:latest .
-docker run --rm workbench-agent-ce:latest --help
-```
-
-To confirm Toolbox is on the image `PATH`:
+Build the image. If the Toolbox binary matches the host (for example both `linux/arm64`, or you are building on `linux/amd64`), omit `--platform`.
 
 ```bash
-docker run --rm --entrypoint fossid-toolbox workbench-agent-ce:latest --version
+docker build --platform linux/amd64 -t wb-agent-ce-tb:latest .
 ```
 
-## What this image still does not include
+Once it's built, use the ping command to test the connection to the KB.
 
-Toolbox is the scanner / DA CLI. [[analyze]] also needs the **build tool** for the ecosystem. Add that in a derived Dockerfile, or run `analyze` on a CI image that already has both Toolbox and Bazel.
+```bash
+docker run --rm --platform linux/amd64 --entrypoint fossid-toolbox \
+    wb-agent-ce-tb:latest ping
+```
+
+## What this image does not include
+
+Toolbox is the scanner / DA CLI. If you are planning to use [[analyze]], you'll also need the **build tool**. Add that in a derived Dockerfile, or run `analyze` on a CI image that has both Toolbox and the Build Tool.
 
 ## Related
 
