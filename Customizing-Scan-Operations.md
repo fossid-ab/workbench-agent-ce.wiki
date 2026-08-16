@@ -44,7 +44,7 @@ For Signature Scanning, these settings control scoring and noise filtering appli
 | **--match-filtering-threshold** | Character threshold for match filtering. Set to 0 to disable (Default: server config). |
 
 ## Controlling Identifications
-Applies to: `scan`, `scan-git`, and `blind-scan`
+Applies to: `scan`, `scan-git`, `blind-scan`, and `analyze`
 
 These parameters control how identifications are created and reused during scanning.
 
