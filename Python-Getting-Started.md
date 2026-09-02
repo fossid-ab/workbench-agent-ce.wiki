@@ -60,8 +60,8 @@ The [[scan]] command analyzes files or directories by uploading them to a Projec
 
 ```bash
 workbench-agent scan \
-    --project my-project \
-    --scan my-scan \
+    --project-name my-project \
+    --scan-name my-scan \
     --path ./src
 ```
 
@@ -70,8 +70,8 @@ Instead of uploading code to Workbench, the [[scan-git]] tells Workbench to clon
 
 ```bash
 workbench-agent scan-git \
-    --project git-project \
-    --scan git-scan \
+    --project-name git-project \
+    --scan-name git-scan \
     --git-url https://github.com/fossid-ab/workbench-agent-ce \
     --git-branch main
 ```

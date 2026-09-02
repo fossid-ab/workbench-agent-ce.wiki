@@ -50,8 +50,8 @@ Archive extraction flags (`--recursively-extract-archives`, `--jar-file-extracti
 workbench-agent analyze \
     -e bazel \
     --bazel-target //myapp:app \
-    --project my-project \
-    --scan myapp@1.0.0
+    --project-name my-project \
+    --scan-name myapp@1.0.0
 ```
 
 ### Example 2: Blind-scan first-party sources (hashes only)
@@ -61,8 +61,8 @@ workbench-agent analyze \
     --path /path/to/workspace \
     -e bazel \
     --bazel-target //myapp:app \
-    --project my-project \
-    --scan myapp@1.0.0 \
+    --project-name my-project \
+    --scan-name myapp@1.0.0 \
     --blind-scan
 ```
 
@@ -72,8 +72,8 @@ workbench-agent analyze \
 workbench-agent analyze \
     -e bazel \
     --bazel-target //myapp:app \
-    --project my-project \
-    --scan myapp@1.0.0 \
+    --project-name my-project \
+    --scan-name myapp@1.0.0 \
     --dependency-analysis-only
 ```
 
@@ -86,8 +86,8 @@ workbench-agent analyze \
     --bazel-target //:bin \
     --fossid-toolbox-path /usr/local/bin/fossid-toolbox \
     --bazel-path /usr/local/bin/bazelisk \
-    --project my-project \
-    --scan bin@HEAD
+    --project-name my-project \
+    --scan-name bin@HEAD
 ```
 
 Bazel might take a while to fetch external repos. `--da-timeout` defaults to 3600 seconds.

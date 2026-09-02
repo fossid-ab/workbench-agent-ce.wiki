@@ -16,7 +16,7 @@ workbench-agent import-da -h
 
 ```bash
 workbench-agent import-da \
-    --project my-project \
-    --scan my-scan \
+    --project-name my-project \
+    --scan-name my-scan \
     --path analyzer-result.json
 ```

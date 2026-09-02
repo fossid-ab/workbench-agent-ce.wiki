@@ -66,7 +66,7 @@ These flags apply to every ecosystem.
 | **--skip-lac-extraction** | Disable License and Copyright extraction during `--blind-scan` hashing |
 | **--no-wait** | Exit after starting scans / imports instead of waiting |
 
-`--project` and `--scan` are required, as with other scan commands.
+`--project-name` and `--scan-name` are required, as with other scan commands.
 
 ## Usage Examples
 
@@ -76,8 +76,8 @@ See the ecosystem page for a full walkthrough. From the workspace root, `--path`
 workbench-agent analyze \
     -e bazel \
     --bazel-target //myapp:app \
-    --project my-project \
-    --scan myapp@1.0.0
+    --project-name my-project \
+    --scan-name myapp@1.0.0
 ```
 
 ## Customizing the Scan Operation

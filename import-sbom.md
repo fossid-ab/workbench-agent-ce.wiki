@@ -17,7 +17,7 @@ workbench-agent import-sbom -h
 ```bash
 # Example - import SPDX SBOM
 workbench-agent import-sbom \
-    --project my-project \
-    --scan sbom-import \
+    --project-name my-project \
+    --scan-name sbom-import \
     --path ./sbom.spdx.json
 ```

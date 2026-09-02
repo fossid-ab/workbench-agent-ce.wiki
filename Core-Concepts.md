@@ -3,7 +3,7 @@
 This page explains fundamental concepts in FossID Workbench and the Workbench Agent.
 
 ## Projects and Scans
-The hierarchy in Workbench consists of two levels: **Projects** and **Scans**. On the CLI, use `--project` and `--scan` (the longer `--project-name` and `--scan-name` still work). 
+The hierarchy in Workbench consists of two levels: **Projects** and **Scans**. On the CLI, identify the target project and scan with `--project-name` and `--scan-name`.
 
 Projects can represent applications, repositories, or individual components - it depends on you! When deciding what should be a Project, consider the following:
 * User Access, Component Approvals, and License Policies are set at the Project level. 
@@ -11,6 +11,21 @@ Projects can represent applications, repositories, or individual components - it
 * Project reports aggregate reports from all Scans inside that Project.
 
 > The [Support Wiki](https://support.fossid.com) has a Best Practice guide around [Structuring Scans and Projects](https://fossid.atlassian.net/servicedesk/customer/kb/view/372965437?source=shareable-url).
+
+### Project and Scan Codes (Advanced)
+Workbench also assigns each project and scan an internal **code** — a stable identifier separate from the display name. Most workflows can rely on names alone; the agent finds or creates projects and scans by name automatically.
+
+Use `--project-code` and `--scan-code` when you need to target Workbench by code instead of name — for example, when integrating with systems that store Workbench codes, or when you must pin a specific scan identifier in CI. Allowed combinations:
+
+| Project flag | Scan flag | Typical use |
+|---|---|---|
+| `--project-name` | `--scan-name` | Default — names for both |
+| `--project-code` | `--scan-name` | Project by code, scan by name |
+| `--project-code` | `--scan-code` | Both by code |
+
+To protect against accidental overwrites, you cannot combine `--project-name` with `--scan-code`. If you use `--scan-code`, you must also provide `--project-code`.
+
+Command guides in this wiki use names in examples. Run any command with `-h` to see code options on commands that support them.
 
 ## Supported Methods for Analyzing Code
 Workbench Agent supports the following methods for analyzing code:

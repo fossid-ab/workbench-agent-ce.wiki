@@ -15,8 +15,8 @@ workbench-agent blind-scan -h
 
 ```bash
 workbench-agent blind-scan \
-    --project blind-project \
-    --scan blind-scan \
+    --project-name blind-project \
+    --scan-name blind-scan \
     --path ./path/to/code
 
 ```

@@ -17,8 +17,8 @@ workbench-agent scan-git -h
 ### Example 1: Scanning a Branch
 ```bash
 workbench-agent scan-git \
-    --project my-git-project \
-    --scan branch-develop \
+    --project-name my-git-project \
+    --scan-name branch-develop \
     --repo-url https://github.com/user/repo.git \
     --git-branch develop
 ```
@@ -26,8 +26,8 @@ workbench-agent scan-git \
 ### Example 2: Scanning a Tag
 ```bash
 workbench-agent scan-git \
-    --project my-git-project \
-    --scan tag-v1.2.3 \
+    --project-name my-git-project \
+    --scan-name tag-v1.2.3 \
     --repo-url https://github.com/user/repo.git \
     --git-tag v1.2.3
 ```
@@ -35,8 +35,8 @@ workbench-agent scan-git \
 ### Example 3: Scanning a Commit
 ```bash
 workbench-agent scan-git \
-    --project my-project \
-    --scan commit-abc123def456 \
+    --project-name my-project \
+    --scan-name commit-abc123def456 \
     --repo-url https://github.com/user/repo.git \
     --commit abc123def456
 ```

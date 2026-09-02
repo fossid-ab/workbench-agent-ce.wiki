@@ -16,8 +16,8 @@ workbench-agent scan -h
 ### Scan a Directory
 ```bash
 workbench-agent scan \
-    --project my-project \
-    --scan my-scan \
+    --project-name my-project \
+    --scan-name my-scan \
     --path /path/to/code.zip
 ```
 
