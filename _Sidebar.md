@@ -20,9 +20,10 @@
 * [[quick-scan]]
 
 **Advanced Topics**
-* Advanced Scan Configuration: [[Customizing Scan Operations]]
+* [[Customizing Scan Operations]]
+* [[Workbench Agent Migration Guide]]
 * [[Container Image with Toolbox]]
-* SDK Instructions: [[API QuickStart]]
+* [[API QuickStart]]
 
 **Help & Support**
 * [[FAQ]]

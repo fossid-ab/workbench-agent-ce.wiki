@@ -1,6 +1,6 @@
 # Command Guide: show-results
 
-The `show-results` command retrieves results from an existing Workbench scan. Use it to inspect a scan that was created earlier — by `scan`, `scan-git`, `import-sbom`, or another workflow — without uploading new content or starting a new scan.
+The `show-results` command retrieves results from an existing Workbench scan. Use it to inspect a scan that was created earlier without uploading new content or starting a new scan.
 
 Results are printed in a human-readable summary. You can also save the collected data as JSON for automation, reporting, or downstream tooling.
 
@@ -38,12 +38,13 @@ workbench-agent show-results \
     --show-dependencies \
     --show-scan-metrics \
     --show-policy-warnings \
+    --show-project-policy-warnings \
     --show-vulnerabilities
 ```
 
 ### Example 3: Show raw KB scan matches
 
-Use `--show-matches` when you need the full list of Knowledge Base match rows (file path, matched artifact, version, match type, etc.). This corresponds to the Workbench API action `scans.get_results`.
+Use `--show-matches` when you need the full list of match rows (file path, matched artifact, version, match type, etc.). This corresponds to the Workbench API action `scans.get_results`.
 
 ```bash
 workbench-agent show-results \
@@ -54,7 +55,18 @@ workbench-agent show-results \
 
 > **Note:** `--show-matches` returns raw scanner matches. `--show-components` returns **identified** OSS components after the identification workflow — a different dataset. See **Result Display Options** below.
 
-### Example 4: Save results to JSON
+### Example 4: Show project-level policy warnings
+
+Use `--show-project-policy-warnings` for policy warning aggregates across all scans in the project (`projects.get_policy_warnings_info`). This is separate from `--show-policy-warnings`, which returns counts for a single scan.
+
+```bash
+workbench-agent show-results \
+    --project-name my-project \
+    --scan-name my-scan \
+    --show-project-policy-warnings
+```
+
+### Example 5: Save results to JSON
 
 ```bash
 workbench-agent show-results \
@@ -67,7 +79,7 @@ workbench-agent show-results \
 
 When `--result-save-path` points to a file, all successfully fetched sections are written as a single JSON object. Parent directories are created if needed.
 
-### Example 5: Target by Workbench codes
+### Example 6: Target by Workbench codes
 
 For CI or integrations that store Workbench codes, use `--project-code` and/or `--scan-code`. See [[Core-Concepts]] for allowed combinations.
 
@@ -85,8 +97,6 @@ workbench-agent show-results \
 |-----------|-------------|
 | **--project-name** NAME | Workbench project name. Alias: `--project` |
 | **--scan-name** NAME | Workbench scan name. Alias: `--scan` |
-| **--project-code** CODE | Target project by internal Workbench code |
-| **--scan-code** CODE | Target scan by internal Workbench code (requires `--project-code`) |
 
 The project and scan must already exist. The command fails if either cannot be found.
 
@@ -101,7 +111,8 @@ Each `--show-*` flag selects a result type to fetch and display. You can enable 
 | **--show-matches** | Raw KB scan matches (`get_results`) — per-file match rows including local path, artifact, version, and match type |
 | **--show-dependencies** | Components discovered by Dependency Analysis |
 | **--show-scan-metrics** | File identification metrics: total files, pending identification, identified, and files without matches |
-| **--show-policy-warnings** | Policy warning counts for the scan (identified files and dependencies) |
+| **--show-policy-warnings** | Scan-level policy warning counts (identified files and dependencies in this scan) |
+| **--show-project-policy-warnings** | Project-level policy warnings aggregated across scans (`projects.get_policy_warnings_info`) — includes affected scan list |
 | **--show-vulnerabilities** | Vulnerability summary for components in the scan |
 
 ### Licenses vs components vs matches
@@ -113,6 +124,13 @@ These three flags are often confused:
 | `--show-licenses` | `get_scan_identified_licenses` | License compliance summary |
 | `--show-components` | `get_scan_identified_components` | Identified third-party components |
 | `--show-matches` | `get_results` | Full raw match list from the KB scanner |
+
+### Scan vs project policy warnings
+
+| Flag | Scope | API | Typical use |
+|------|-------|-----|-------------|
+| `--show-policy-warnings` | Single scan | `scans.get_policy_warnings_counter` | Warning totals for one scan |
+| `--show-project-policy-warnings` | Whole project | `projects.get_policy_warnings_info` | Which scans in the project have policy hits |
 
 ## Saving Results
 
@@ -130,6 +148,7 @@ When saving, the JSON object may contain any of the following keys (only for fla
 | `dependency_analysis` | `--show-licenses` or `--show-dependencies` |
 | `scan_metrics` | `--show-scan-metrics` |
 | `policy_warnings` | `--show-policy-warnings` |
+| `project_policy_warnings` | `--show-project-policy-warnings` |
 | `vulnerabilities` | `--show-vulnerabilities` |
 
 If a section cannot be fetched (for example, Dependency Analysis was never run), the command prints a warning and continues with the remaining sections.

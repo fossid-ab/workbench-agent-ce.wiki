@@ -13,7 +13,7 @@ Projects can represent applications, repositories, or individual components - it
 > The [Support Wiki](https://support.fossid.com) has a Best Practice guide around [Structuring Scans and Projects](https://fossid.atlassian.net/servicedesk/customer/kb/view/372965437?source=shareable-url).
 
 ### Project and Scan Codes (Advanced)
-Workbench also assigns each project and scan an internal **code** — a stable identifier separate from the display name. Most workflows can rely on names alone; the agent finds or creates projects and scans by name automatically.
+Workbench also assigns each project and scan an internal **code** — an identifier separate from the display name. Most workflows can rely on names alone; the agent finds or creates projects and scans by name automatically.
 
 Use `--project-code` and `--scan-code` when you need to target Workbench by code instead of name — for example, when integrating with systems that store Workbench codes, or when you must pin a specific scan identifier in CI. Allowed combinations:
 
