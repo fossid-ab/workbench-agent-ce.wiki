@@ -1,10 +1,20 @@
 # Command Guide: analyze
 
-The `analyze` command uses FossID Toolbox to resolve dependencies with a Package Manager and import the result into Workbench. The process uses the build tool to create the graph it resolves at build time.
+The `analyze` command uses FossID Toolbox to analyze dependencies then import the results to Workbench. The difference is that Dependency Analysis runs on the machine running the agent.
 
-This is different from [[scan]] with `--run-dependency-analysis`, where Workbench runs Dependency Analysis on uploaded manifests; `analyze` performs the analysis locally via Toolbox, then imports it.
+This differs from [[scan]], [[blind-scan]], and [[scan-git]] with `--run-dependency-analysis`, where Workbench runs Dependency Analysis on the Workbench server.
 
 > Requires **FossID Toolbox 1.7.11 or later**. The [Initial Setup](https://fossid.atlassian.net/servicedesk/customer/kb/view/1407746089?source=shareable-url) guide has instructions for setting it up.
+
+## Build vs Buildless Modes
+
+The default behavior for `analyze` is for Toolbox to ask the build tool for the graph it resolves at build time. `--buildless` skips the build tool and resolves the manifests directly. 
+
+## Supported Modes for Signature Scan
+
+The `analyze` command also supports signature scanning, and will analyze source code at the provided target `--path` unless `--dependency-analysis-only` is provided.
+
+Passing `--blind-scan` will hash the codebase for analysis instead of uploading code.
 
 ## Usage
 
@@ -14,55 +24,53 @@ To see the Help for the `analyze` command, execute the following:
 workbench-agent analyze -h
 ```
 
-## Supported Ecosystems
+# Supported Ecosystems for Build Analysis
 
 | Ecosystem | Status | Guide |
 |-----------|--------|-------|
 | **bazel** | Available | [[analyze-bazel]] |
+| **maven** | Available | [[analyze-maven]] |
 | **gradle** | Coming later | — |
-| **maven** | Coming later | — |
 
-Pass the ecosystem with `-e` / `--ecosystem`. First pass supports `-e bazel` only.
+`--buildless` is not limited to this table. It accepts any ecosystem Toolbox DA supports. See [Buildless mode](#buildless-mode).
 
-## How it Works
+## Selecting a Ecosystem to Analyze
 
-1. The agent runs `fossid-toolbox da --pipeline` against `--path`.
-2. Toolbox writes `analyzer-result.json` (managed dependencies) and, when enabled, `first-party-sources.json` (source files).
-3. The agent stages first-party files to either upload them or hash them with `--blind-scan`.
-4. Both sets of results are uploaded to Workbench for analysis. 
-
-If Toolbox lists no first-party sources, the KB scan is skipped and only dependencies are imported. Pass `--dependency-analysis-only` to skip source discovery entirely (Toolbox is not given `--emit-source-files`).
+Pass `-e` / `--ecosystem` to choose a build tool. When `-e` is omitted, the agent detects the tool from the project root when exactly one is present (`pom.xml` for Maven, `MODULE.bazel` or `WORKSPACE` for Bazel). If several supported manifests are found, the agent requires `-e`.
 
 ## Prerequisites
 
 - FossID Toolbox **1.7.11+** on `PATH`, or `--fossid-toolbox-path`
-- A `fossid.conf` that Toolbox can find (KB host and token). Override with `-c` / `--fossid-conf-path`
-- The build tool for the ecosystem to analyze
+- A `fossid.conf` with the KB host and token. Override with `-c` / `--fossid-conf-path`
+- For build analysis, the build tool for that ecosystem. `--buildless` does not need a build tool
 - Workbench credentials (`WORKBENCH_URL`, `WORKBENCH_USER`, `WORKBENCH_TOKEN`, or the `--api-*` flags)
 
-`analyze` runs best on a host or CI image that has Toolbox and the build tool. The container in GHCR does not have those; to build an image with Toolbox, see [[Container Image with Toolbox]].
+`analyze` runs best on a host or CI image that has Toolbox and, for build analysis, the build tool. The container in GHCR does not have those; to build an image with Toolbox, see [[Container Image with Toolbox]].
 
 ## Common Parameters
 
 These flags apply to every ecosystem.
 
-### Input and Toolbox
+### Dependency Analysis Parameters
 
 | Parameter | Description |
 |-----------|-------------|
 | **--path** PATH | Project / workspace directory to analyze (Default: current working directory) |
-| **-e, --ecosystem** ECOSYSTEM | Build-tool ecosystem. First pass: `bazel` only (Required) |
+| **-e, --ecosystem** ECOSYSTEM | Specifies the ecosystem to analyze. When omitted, Workbench Agent auto-detects supported ecosystems. With `--buildless`, omit it to scan every manifest. |
+| **--buildless** | Resolve dependencies from manifests without invoking the build tool |
 | **-c, --fossid-conf-path** PATH | `fossid.conf` passed through to Toolbox (writable `da_logs_path`, KB host, …) |
 | **--fossid-toolbox-path** PATH | Path to `fossid-toolbox` if it is not on `PATH` |
-| **--da-timeout** SECONDS | Maximum seconds to wait for `fossid-toolbox da --pipeline` (Default: 3600) |
+| **--da-timeout** SECONDS | Maximum seconds to wait for Toolbox DA (Default: 3600) |
 | **--fossid-toolbox-timeout** SECONDS | Timeout for Toolbox version check and hash generation (Default: 300) |
 
-### First-party source scan
+### Signature Scanning Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| **--blind-scan** | Hash first-party sources with Toolbox instead of uploading source content (Default: upload) |
-| **--dependency-analysis-only** | Skip `--emit-source-files` and the first-party KB scan; import the Toolbox DA graph only |
+| **--blind-scan** | Hash source code instead of uploading content |
+| **--dependency-analysis-only** | Skip the signature scan |
+| **--exclude** NAMES | Comma-separated directory or file names to skip when the KB scan covers the project tree (Maven pipeline and `--buildless`). Bazel pipeline uses the Toolbox source list and ignores this flag |
+| **--force-pipeline-build** | Build before extracting the graph. Rejected with `--buildless` |
 | **--skip-lac-extraction** | Disable License and Copyright extraction during `--blind-scan` hashing |
 | **--no-wait** | Exit after starting scans / imports instead of waiting |
 
@@ -70,7 +78,9 @@ These flags apply to every ecosystem.
 
 ## Usage Examples
 
-See the ecosystem page for a full walkthrough. From the workspace root, `--path` can be omitted:
+See [[analyze-bazel]] and [[analyze-maven]] for language-specific walkthroughs. From the project directory, `--path` can be omitted.
+
+### Pipeline
 
 ```bash
 workbench-agent analyze \
@@ -78,6 +88,36 @@ workbench-agent analyze \
     --bazel-target //myapp:app \
     --project-name my-project \
     --scan-name myapp@1.0.0
+```
+
+```bash
+workbench-agent analyze \
+    --path ./services/payments \
+    --project-name Payments \
+    --scan-name payments@1.0.0
+```
+
+### Buildless
+
+Every manifest under `--path`:
+
+```bash
+workbench-agent analyze \
+    --buildless \
+    --path . \
+    --project-name my-project \
+    --scan-name manifests@HEAD
+```
+
+One ecosystem:
+
+```bash
+workbench-agent analyze \
+    --buildless \
+    -e npm \
+    --path . \
+    --project-name my-project \
+    --scan-name npm@HEAD
 ```
 
 ## Customizing the Scan Operation
