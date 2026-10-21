@@ -20,7 +20,7 @@ Reference the Documentation for each command to learn its usage and use cases:
 | **[[scan]]** | Upload Files or Directories to Workbench for Scanning |
 | **[[blind-scan]]** | Hash a Scan Target and Upload Hashes to Workbench for Scanning |
 | **[[scan-git]]** | Scan a Git Repository by cloning a branch, tag, or commit |
-| **[[analyze]]** | Run Toolbox DA pipeline mode and import results |
+| **[[analyze]]** | Resolve dependencies and import them with source code for analysis |
 | **[[import-da]]** | Import dependency analysis results from ORT or FossID-DA |
 | **[[import-sbom]]** | Import SPDX or CycloneDX SBOMs into Workbench |
 | **[[show-results]]** | Show scan results or save to JSON for processing |
@@ -31,7 +31,7 @@ Reference the Documentation for each command to learn its usage and use cases:
 ### Which Scan Method should you use?
 The difference between Scan, Blind-Scan, and Scan-Git is how a codebase is onboarded into Workbench for scanning. You can mix and match based on the use case.
 
-Use **[[analyze]]** when you want the build tool's resolved dependency graph imported into the same Scan as a first-party KB scan. 
+Use **[[analyze]]** when you want Toolbox to resolve dependencies on the machine running the agent and import that graph into the same Scan as a first-party KB scan. The analyze command defaults to using the build tool, but provides `--buildless` mode to resolve manifests without one. 
 
 ### Can I change scanning behaviors?
 All scan commands have settings for which scans run, Identification Reuse, and more. Please reference **[[Customizing Scan Operations]]** for more information on the settings you can change.
