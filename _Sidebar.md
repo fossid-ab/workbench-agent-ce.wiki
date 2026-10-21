@@ -12,6 +12,7 @@
 * [[blind-scan]]
 * [[analyze]]
   * [[analyze-bazel]]
+  * [[analyze-maven]]
 * [[import-da]]
 * [[import-sbom]]
 * [[show-results]]
