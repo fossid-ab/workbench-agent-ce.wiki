@@ -33,7 +33,9 @@ A multi-module build generates one graph. Point `--path` at the reactor root to 
 | **--force-pipeline-build** | Run `mvn clean install` before `dependency:tree`. Use this when a later module depends on an earlier module that is not installed yet |
 | **--exclude** NAMES | Comma-separated directory or file names to skip in the KB scan. Merged with the defaults (`.git`, `target`, `build`, `out`, `dist`, …). Names only, not globs or relative paths |
 
-Maven profiles and dependency scopes are Toolbox settings in `fossid.conf`, not `analyze` flags. Pass that file with `-c` / `--fossid-conf-path` when the project needs them.
+Dependency scopes (test, provided, runtime, …) are Dependency Analysis settings, not `analyze` flags. Set them in the Workbench project's Dependency Analysis settings, in a `fossid-settings.toml` at the root of `--path`, or in `fossid.conf`; see [[analyze#dependency-analysis-settings|Dependency Analysis Settings]]. `compile` and `system` dependencies are always included.
+
+Maven profiles (`da_maven_profiles`) apply only with `--buildless`. In pipeline mode, `mvn dependency:tree` runs with the project's default profiles.
 
 ## Source Code Signature Scan
 
