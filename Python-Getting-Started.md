@@ -5,7 +5,7 @@ Welcome to the Workbench Agent CE! This guide will help you get up and running u
 ## Prerequisites
 Before you continue, ensure you have access to:
 - A live FossID Workbench 24.3 or later instance
-- Python 3.10 or greater (if running with python)
+- Python 3.11 or greater (if running with python)
 - A sample codebase to analyze
 
 Once all prerequisites are met, continue!

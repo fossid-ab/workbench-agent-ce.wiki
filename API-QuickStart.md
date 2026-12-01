@@ -3,7 +3,7 @@
 Inside the /api folder is a Python SDK for interacting with the FossID Workbench API.
 
 ## Requirements
-- Python 3.10 or higher
+- Python 3.11 or higher
 - Access to a FossID Workbench instance (version 24.3.0+)
 - Workbench API credentials (URL, username, and API token)
 
