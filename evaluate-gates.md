@@ -107,7 +107,7 @@ workbench-agent evaluate-gates \
 
 ## Annotations
 
-In Supported SCMs, adding `--annotate` writes the gate results to the SCM's review UI, with links to where each finding is fixed in Workbench.
+In Supported SCMs, adding `--annotate` writes the gate results to the SCM's review UI, with links to where each finding is fixed in Workbench. Supported: GitHub Actions and GitLab CI.
 
 ```bash
 workbench-agent evaluate-gates \
@@ -119,8 +119,8 @@ workbench-agent evaluate-gates \
 
 | Parameter | Description |
 |---------|-------------|
-| **--annotate** [TARGET] | Annotate the CI's review UI. Bare or `auto`: detect the CI. Or name one: `github` |
-| **--annotation-mode** MODE | `summary` (default): one annotation per gate with findings. `detailed`: add to findings the relevant files and lines (on GitHub, writes a SARIF file for code scanning) |
-| **--annotate-path** PATH | Where to write the annotator's output file, such as the SARIF file |
+| **--annotate** [TARGET] | Annotate the CI's review UI. Bare or `auto`: detect the CI. Or name one: `github` 'gitlab'|
+| **--annotation-mode** MODE | `summary` (default): one annotation per gate with findings. `detailed`: add to findings the relevant files and lines (on GitHub, writes a SARIF file for code scanning, on GitLab, a Code Quality entry per finding) |
+| **--annotate-path** PATH | Where to write the annotator's output file, such as the SARIF file or the GitLab Code Quality report (default `fossid-code-quality.json`)|
 
 > See [[SCM Annotations]] for more information.
