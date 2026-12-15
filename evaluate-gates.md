@@ -1,8 +1,10 @@
 # Command Guide: evaluate-gates
 
-The `evaluate-gates` command checks scan results against defined quality gates.
+The `evaluate-gates` command checks scan results against defined quality gates to help enforce compliance requirements in CI/CD pipelines. 
 
-This is helpful for enforcing compliance requirements in CI/CD pipelines and blocking builds that don't meet your organization's policies. Each gate fails only when you enable it with its `--fail-on-*` parameter; if an enabled gate fails, the command exits with code 1, making it perfect for automated quality checks.
+All Gates are checked on every run. Gates can be set to fail with `--fail-on-*` parameters; when set, if a gate fails, the command exits with code 1. 
+
+When running on supported SCMs, adding `--annotate` shows the gate results within the SCM's UI. See [[SCM Annotations]] for details.
 
 ## Usage
 
@@ -43,7 +45,7 @@ workbench-agent evaluate-gates \
 
 ## Supported Gates
 
-This section describes the gates in more detail and operations that each supports.
+This section describes each gate in detail and operations that each supports.
 
 ### Pending ID Gate
 
@@ -63,7 +65,9 @@ Project license policies can warn if a component in that project has a concernin
 
 ### Security Vulnerability Gate
 
-Scans might contain vulnerable components. Vulnerabilities can be suppressed in Workbench by authoring VEX statements. This gate checks for vulnerabilities, leaving out those whose VEX state is `not_affected`, `false_positive`, `resolved`, `resolved_with_pedigree` or `fixed`. A vulnerability marked `exploitable` always counts.
+Scans might contain vulnerable components, and this gate checks for vulnerabilities.
+
+Vulnerabilities can be suppressed in Workbench by authoring VEX and marking them `not_affected`, `false_positive`, `resolved`, `resolved_with_pedigree` or `fixed`. A vulnerability marked `exploitable` is not suppressed.
 
 | Parameter | Description |
 |---------|-------------|
@@ -72,7 +76,7 @@ Scans might contain vulnerable components. Vulnerabilities can be suppressed in 
 
 ### Component Approval Gate
 
-Workbench Projects have a Component Approval workflow whereby components are approved or rejected. This gate checks the approval status of the scan's components: its identified components and its dependencies included in reports. 
+Workbench has a Component Approval workflow whereby Project components are approved or rejected. This gate checks the approval status of the scan's components: its identified components and its dependencies included in reports. 
 
 Requires Workbench 2026.3.0 or later; on older versions the gate is skipped, or fails if `--fail-on-approval-status` is set.
 
@@ -81,4 +85,42 @@ Requires Workbench 2026.3.0 or later; on older versions the gate is skipped, or 
 | **--fail-on-approval-status** STATUSES | Fail if any of the scan's components has one of these approval statuses (comma-separated: pending, rejected, not_requested) |
 | **--request-approvals** | Before checking, request approval for the scan's components that have no approval request yet. This can notify approvers. |
 
-A component is `not_requested` until approval is requested for it. If failing on approvals not_requested, users are directed to the project's scan list in Workbench. Alternatively, re-run with `--request-approvals`. 
+A component is `not_requested` until approval is requested for it. If failing on approvals not_requested, users are directed to the project's scan list in Workbench. Alternatively, re-run with `--request-approvals`.
+
+## Saving the gate results
+
+Adding `--gate-result-save-path PATH` writes a JSON with the gate results. With `--annotate`, it is always written, by default to `fossid-gate-results.json.
+
+```bash
+workbench-agent evaluate-gates \
+    --project-name my-project \
+    --scan-name my-scan \
+    --fail-on-pending \
+    --gate-result-save-path fossid-gate-results.json
+```
+
+| Parameter | Description |
+|---------|-------------|
+| **--gate-result-save-path** PATH | Write the gate results JSON to PATH. |
+
+> See [[Gate Results]] for the result file schema.
+
+## Annotations
+
+In Supported SCMs, adding `--annotate` writes the gate results to the SCM's review UI, with links to where each finding is fixed in Workbench.
+
+```bash
+workbench-agent evaluate-gates \
+    --project-name my-project \
+    --scan-name my-scan \
+    --fail-on-pending \
+    --annotate
+```
+
+| Parameter | Description |
+|---------|-------------|
+| **--annotate** [TARGET] | Annotate the CI's review UI. Bare or `auto`: detect the CI. Or name one: `github` |
+| **--annotation-mode** MODE | `summary` (default): one annotation per gate with findings. `detailed`: add to findings the relevant files and lines (on GitHub, writes a SARIF file for code scanning) |
+| **--annotate-path** PATH | Where to write the annotator's output file, such as the SARIF file |
+
+> See [[SCM Annotations]] for more information.

@@ -17,6 +17,9 @@
 * [[import-sbom]]
 * [[show-results]]
 * [[evaluate-gates]]
+  * [[SCM Annotations]]
+    * [[GitHub Actions]]
+  * [[Gate Results]]
 * [[download-reports]]
 * [[quick-scan]]
 
