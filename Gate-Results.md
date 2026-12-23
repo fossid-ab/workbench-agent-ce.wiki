@@ -1,18 +1,20 @@
 # Gate Results
 
-[[evaluate-gates]] can write the gate evaluation result as JSON. The file is a record of the run and what [[SCM Annotations]] are rendered from. Use it to build an integration for a CI or tool that is not supported or as a build artifact.
+[[evaluate-gates]] can write what the gates found as JSON.
 
 ## Writing the file
 
-With `--annotate`, the file is always written, by default to `fossid-gate-results.json`. If you are not using annotations or want to change where the file is saved, adding `--gate-result-save-path PATH` writes the file:
+Use `--annotate json`:
 
 ```bash
 workbench-agent evaluate-gates \
     --project-name my-project \
     --scan-name my-scan \
     --fail-on-pending \
-    --gate-result-save-path fossid-gate-results.json
+    --annotate json --annotation-mode detailed
 ```
+
+It is written to `fossid-gate-results.json`, or to the `--annotation-file-path`. Without `--annotation-mode detailed`, the file says what each gate found, but `findings` is empty.
 
 ## What the file holds
 
@@ -21,9 +23,9 @@ workbench-agent evaluate-gates \
 | `schema_version` | `"1"` |
 | `generator`, `generated_at` | The workbench-agent version that wrote the file, and when |
 | `project`, `scan`, `workbench` | What was checked, and where |
-| `gates` | Per gate: whether it was read (`ok`, `failed`, `not_supported`), enforced, passed, its count, a one-line `summary` such as "3 files are pending identification.", and `links` to where to act on it in Workbench |
+| `gates` | Per gate: whether it was read (`ok`, `failed`, `not_supported`), enforced, passed, its count, a `summary` such as "3 files have matches to review.", the `action` to take, and `links` to where to take it in Workbench |
 | `overall_passed` | The command's result |
-| `findings` | One entry per pending file, policy warning source (identified files, dependencies), vulnerability severity, unapproved approval status, and gate that could not be read |
+| `findings` | In `detailed` mode, what fails the job under the `--fail-on-*` options given. Otherwise empty |
 | `rules` | A description of each rule the findings refer to |
 
 ### Findings
@@ -31,10 +33,11 @@ workbench-agent evaluate-gates \
 Each finding has:
 
 - a `kind`, the `gate` it belongs to and a `rule_id`;
-- a `risk` (`critical` to `info`, from its content), and `blocking`: whether it fails its gate under the `--fail-on-*` options given;
-- a `title`, a plain-text `summary`, and a Markdown `message`;
+- a `risk` (`critical` to `info`), from its content;
+- a `title`, a plain-text `summary` of what was found and `action` to take, and a Markdown `message` with more detail;
 - a `location` when it belongs to a file;
-- `links` to the Workbench page where it is resolved.
+- `links` to the Workbench page where it is resolved;
+- `parts` when it groups dependencies: see [Dependencies](#dependencies).
 
 For example, a pending file:
 
@@ -45,8 +48,9 @@ For example, a pending file:
   "rule_id": "pending-identification/file",
   "risk": "high",
   "blocking": true,
-  "title": "Pending identification: src/gpl.c",
-  "summary": "src/gpl.c needs identification; top match op6 1.0 (full match, GPL-2.0-only).",
+  "title": "Matches to review: src/gpl.c",
+  "summary": "This file matches op6 1.0, licensed as GPL-2.0-only.",
+  "action": "Review it in Workbench.",
   "location": { "path": "src/gpl.c", "begin_line": 1, "end_line": null },
   "component": { "name": "op6", "version": "1.0" },
   "license": { "identifier": "GPL-2.0-only", "category": "STRONG_COPYLEFT" },
@@ -63,20 +67,26 @@ For example, a pending file:
 
 Pending files are graded by the license of their top knowledge base match, looked up for up to 100 files. When that match is a snippet, the finding points at the lines it covers, so run the command from the checkout that was scanned: the line numbers come from reading those files. A full-file match, or a snippet whose lines are unknown, points at line 1.
 
-With `--annotate` in `summary` mode, the lookups are skipped to keep the run fast, so pending files carry no match.
-
 Paths are relative to the directory the command runs in, including for blind scans, which store paths as they were passed to `--path`. Snippet lines are not available for blind scans, since Workbench never receives the file content.
 
 ### Policy warnings
 
-One finding per source, with no location: identified files (`policy-warning/files`) and dependencies (`policy-warning/dependencies`), each linking to its tab in Workbench, which shows the policy rule each one triggers. When Workbench does not split the count by source, a single `policy-warning` finding holds the total.
+One finding per identified file, located at that file (`policy-warning/files`), and one that lists the dependencies (`policy-warning/dependencies`). Each names the license and the policy rule it triggers. File licenses are looked up for up to 100 files; any others name only the rule. If the files or dependencies cannot be listed, or do not add up to Workbench's own count, one finding gives the count instead.
+
+### Dependencies
+
+A finding about dependencies covers the whole scan, so it has no location. Its `parts` place each dependency at the manifest that brings it in, such as `package.json` or `requirements.txt`: at the line that names it or the direct dependency behind it, or at line 1 when no line does.
+
+The manifest is the one Workbench reports, or the one in the checkout that declares the project's name (npm, Yarn, pnpm, Composer, PyPI, Poetry, Cargo and Go). Run the command from the checkout that was scanned to get them. A dependency whose manifest is unknown has no part, but the finding still lists it.
+
+Show a finding or its parts, not both.
 
 ### Components
 
-Components are reported in groups, since they do not belong to a file:
+These findings cover the whole scan, so they have no location. Vulnerable dependencies are also in `parts`:
 
-- **Vulnerabilities**: one entry per severity, such as "Components with Critical Severity Vulnerabilities". Each component is listed once, under its highest severity. Each entry also says how many CVEs of its severity VEX suppressed, for example "54 Critical CVEs are suppressed by VEX."
-- **Approvals**: one entry for rejected components and one for components pending approval. Components without an approval request are included only when `--fail-on-approval-status` names `not_requested`.
+- **Vulnerabilities**: one finding per severity that fails the job, such as "Components with critical vulnerabilities". Each component is listed once, under its highest severity. It also says how many CVEs of that severity VEX suppressed, for example "54 Critical CVEs are suppressed by VEX."
+- **Approvals**: one finding per rejected component, with the reason given in Workbench, and one for each other status in `--fail-on-approval-status`, listing its components.
 
 ## Building an integration
 

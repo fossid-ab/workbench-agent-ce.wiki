@@ -4,7 +4,9 @@ The `evaluate-gates` command checks scan results against defined quality gates t
 
 All Gates are checked on every run. Gates can be set to fail with `--fail-on-*` parameters; when set, if a gate fails, the command exits with code 1. 
 
-When running on supported SCMs, adding `--annotate` shows the gate results within the SCM's UI. See [[SCM Annotations]] for details.
+The command also fails when the scan's latest signature scan or dependency analysis failed or was cancelled, since the results would be incomplete.
+
+Adding `--annotate` shows the gate results in the UI of a supported SCM, or writes them to a file. See [[SCM Annotations]] for details.
 
 ## Usage
 
@@ -43,6 +45,38 @@ workbench-agent evaluate-gates \
     --fail-on-approval-status pending,rejected
 ```
 
+## Reading the output
+
+The command prints three parts:
+
+- **Gate Evaluation Summary**: each gate, whether it fails the job, and what it found.
+- **What fails the job**: the files, components and dependencies behind it, up to 10. Listed when a gate with a `--fail-on-*` option fails.
+- **Next Steps**: links to the Workbench pages where to act on it.
+
+```text
+Gate Evaluation Summary:
+==================================================
+Pending files: ❌ fails the job
+   7 files have matches to review.
+Policy warnings: ❌ fails the job
+   1 file and 4 dependencies have policy warnings.
+Vulnerabilities: ⚠️ found, not set to fail the job
+   3 components have vulnerabilities: 2 high, 1 medium.
+Component approvals: ✅ nothing found
+
+What fails the job (9):
+ - src/option.js: This file matches commander.js 14.0.1, licensed as MIT.
+ - ...
+
+Next Steps:
+ 🔗 Review Pending IDs in Workbench: https://workbench.example.com/nui/scans/42/audit/pending
+ 🔗 Review policy warnings in identified files: https://workbench.example.com/nui/scans/42/audit/identified
+ 🔗 Review policy warnings in dependencies: https://workbench.example.com/nui/scans/42/audit/dependencies
+ 🔗 Review Vulnerable Components in Workbench: https://workbench.example.com/nui/scans/42/risk-review/security-review
+==================================================
+Overall Gate Status: ❌ FAILED
+```
+
 ## Supported Gates
 
 This section describes each gate in detail and operations that each supports.
@@ -58,6 +92,8 @@ Files in Pending ID point to unidentified open source, either the entire file or
 ### License Policy Gate
 
 Project license policies can warn if a component in that project has a concerning license or licenses within a license category. This gate checks for those warnings.
+
+Workbench checks policies on **identified files** and **dependencies**. A file that is not identified yet has no policy warning, even when `--autoid-file-licenses` found a license in it. Use `--fail-on-pending` as well, so that files with matches are identified first.
 
 | Parameter | Description |
 |---------|-------------|
@@ -87,40 +123,30 @@ Requires Workbench 2026.3.0 or later; on older versions the gate is skipped, or 
 
 A component is `not_requested` until approval is requested for it. If failing on approvals not_requested, users are directed to the project's scan list in Workbench. Alternatively, re-run with `--request-approvals`.
 
-## Saving the gate results
+## Showing or saving what the gates found
 
-Adding `--gate-result-save-path PATH` writes a JSON with the gate results. With `--annotate`, it is always written, by default to `fossid-gate-results.json.
-
-```bash
-workbench-agent evaluate-gates \
-    --project-name my-project \
-    --scan-name my-scan \
-    --fail-on-pending \
-    --gate-result-save-path fossid-gate-results.json
-```
-
-| Parameter | Description |
-|---------|-------------|
-| **--gate-result-save-path** PATH | Write the gate results JSON to PATH. |
-
-> See [[Gate Results]] for the result file schema.
-
-## Annotations
-
-In Supported SCMs, adding `--annotate` writes the gate results to the SCM's review UI, with links to where each finding is fixed in Workbench. Supported: GitHub Actions and GitLab CI.
+`--annotate` shows what the gates found in the CI's review UI, with links to where to act on it in Workbench. It can also write it to a file for other tools. It never changes the gate result.
 
 ```bash
+# In GitHub Actions or GitLab CI: detected automatically
 workbench-agent evaluate-gates \
     --project-name my-project \
     --scan-name my-scan \
     --fail-on-pending \
     --annotate
+
+# Anywhere: write the gate results as JSON
+workbench-agent evaluate-gates \
+    --project-name my-project \
+    --scan-name my-scan \
+    --fail-on-pending \
+    --annotate json
 ```
 
 | Parameter | Description |
 |---------|-------------|
-| **--annotate** [TARGET] | Annotate the CI's review UI. Bare or `auto`: detect the CI. Or name one: `github` 'gitlab'|
-| **--annotation-mode** MODE | `summary` (default): one annotation per gate with findings. `detailed`: add to findings the relevant files and lines (on GitHub, writes a SARIF file for code scanning, on GitLab, a Code Quality entry per finding) |
-| **--annotate-path** PATH | Where to write the annotator's output file, such as the SARIF file or the GitLab Code Quality report (default `fossid-code-quality.json`)|
+| **--annotate** [TARGET] | Bare or `auto`: detect the CI. Or name a target: `github`, `gitlab`, `json` or `sarif` |
+| **--annotation-mode** MODE | `summary` (default): what each gate found. `detailed`: also each thing that fails the job, with its file and lines |
+| **--annotation-file-path** PATH | Where to write the target's file, if it writes one |
 
-> See [[SCM Annotations]] for more information.
+> See [[SCM Annotations]] for what each target shows, and [[Gate Results]] for the JSON.

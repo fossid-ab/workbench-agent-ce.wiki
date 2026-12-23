@@ -4,14 +4,16 @@ How [[SCM Annotations]] work in GitLab CI: what developers see, an example pipel
 
 `--annotate` detects GitLab CI from `GITLAB_CI=true`, which the runner sets. Use `--annotate gitlab` to name it explicitly, for example to write the report outside CI.
 
+> Annotations are new after release 0.14.1. Until the next release, use the `:edge` container image or install from `main`.
+
 ## What developers see
 
 **Code Quality widget.** The command writes a [Code Quality report](https://docs.gitlab.com/ci/testing/code_quality/), `fossid-code-quality.json`. Uploaded as `artifacts:reports:codequality`, its entries show in the merge request's Code Quality widget, which is available on every GitLab tier. Each entry says what was found and links to where to act on it in Workbench:
 
 ```text
-Blocker   3 files are pending identification. https://workbench.example.com/nui/scans/42/audit/pending   in .:1
-Minor     51 identified files have policy warnings. https://workbench.example.com/nui/scans/42/audit/identified   in .:1
-Minor     522 dependencies have policy warnings. https://workbench.example.com/nui/scans/42/audit/dependencies   in .:1
+Blocker   3 files have matches to review. Review them in Workbench. https://workbench.example.com/nui/scans/42/audit/pending   in .:1
+Minor     51 files have policy warnings. Review them in Workbench. https://workbench.example.com/nui/scans/42/audit/identified   in .:1
+Minor     522 dependencies have policy warnings. Review them in Workbench. https://workbench.example.com/nui/scans/42/audit/dependencies   in .:1
 ```
 
 Severity is `blocker` when the finding fails the job (its gate's `--fail-on-*` option is set), and otherwise follows its risk:
@@ -20,9 +22,9 @@ Severity is `blocker` when the finding fails the job (its gate's `--fail-on-*` o
 |---|---|
 | Fails the job | Blocker |
 | Critical risk, such as a critical vulnerability | Critical |
-| High risk, such as a pending file whose top match is copyleft, or a rejected component | Major |
+| High risk, such as a high vulnerability or a rejected component | Major |
 | Medium risk, such as policy warnings | Minor |
-| Low or informational | Info |
+| Low or informational, such as pending files | Info |
 
 **Only what changed.** The widget compares the merge request's report with the latest one on the target branch and lists the entries that are new or resolved. Run the job on the target branch too (see the example below), or every entry shows as new.
 
@@ -48,8 +50,6 @@ fossid-gates:
     when: always            # keep the report when a gate fails the job
     reports:
       codequality: fossid-code-quality.json
-    paths:
-      - fossid-gate-results.json
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       variables:
@@ -86,11 +86,11 @@ Switch `:edge` to `:latest` once a release includes annotations.
 | Mode | Report entries | Where |
 |---|---|---|
 | `summary` (default) | One per gate with findings, and policy warnings per source: at most five | The repository root (`.`) |
-| `detailed` | One per finding: each pending file, each vulnerability severity, each approval status, each policy source | Pending files at their file and snippet lines; the rest at the repository root |
+| `detailed` | The same, plus what fails the job: each pending file, each identified file with policy warnings, the dependencies with policy warnings, each vulnerability severity, each rejected component and each other approval status | Files at their path, and at the snippet's lines when known; the rest at the repository root |
 
-Both write `fossid-code-quality.json`, or `--annotate-path`.
+Both write `fossid-code-quality.json`, or the `--annotation-file-path`. Details list only what fails the job, so they depend on the `--fail-on-*` options.
 
-In `summary` mode, each gate keeps the same entry from run to run, so a gate that already fails on the target branch shows as unchanged in the widget even when its count moves: the entry's text, and the pipeline's report, have the current count. `detailed` tracks each finding, so the widget shows exactly which pending files, vulnerabilities or approvals the merge request adds or resolves.
+In `summary` mode, each gate keeps the same entry from run to run, so a gate that already fails on the target branch shows as unchanged in the widget even when its count moves: the entry's text, and the pipeline's report, have the current count. `detailed` tracks each finding too, so the widget shows which files the merge request adds or resolves. Vulnerabilities, approvals and dependencies are tracked as lists: when a list changes, its entry shows as new.
 
 ## Troubleshooting
 

@@ -24,7 +24,7 @@ Reference the Documentation for each command to learn its usage and use cases:
 | **[[import-da]]** | Import dependency analysis results from ORT or FossID-DA |
 | **[[import-sbom]]** | Import SPDX or CycloneDX SBOMs into Workbench |
 | **[[show-results]]** | Show scan results or save to JSON for processing |
-| **[[evaluate-gates]]** | Evaluate and enforce gates in your CI/CD pipelines, and write annotate SCMs with what they found ([[SCM Annotations]]) |
+| **[[evaluate-gates]]** | Evaluate and enforce gates in your CI/CD pipelines, and annotate SCMs with what they found ([[SCM Annotations]]) |
 | **[[download-reports]]** | Generate Workbench reports (Excel, SPDX, CycloneDX) |
 | **[[quick-scan]]** | Quickly analyze a single file |
 

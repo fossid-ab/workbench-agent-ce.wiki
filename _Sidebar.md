@@ -19,6 +19,7 @@
 * [[evaluate-gates]]
   * [[SCM Annotations]]
     * [[GitHub Actions]]
+    * [[GitLab CI]]
   * [[Gate Results]]
 * [[download-reports]]
 * [[quick-scan]]
